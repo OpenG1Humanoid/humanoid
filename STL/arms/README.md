@@ -8,7 +8,7 @@ Every STL is in millimetres, watertight and a single shell, with consistent norm
 left/links/        7 arm links in their G1 link frame (orient them in the slicer yourself)
 left/actuators/    one folder per joint; parts are already oriented flat-face-down for printing
 right/...          mirror of left, built from the right-hand stock meshes
-fit_tests/         print these first (horn pockets)
+fit_tests/         print these first (horn pockets, micro-servo ear slots)
 ```
 
 ![Horn pockets and cable channels](../../Assets/arm_horn_and_cable_fix.png)
@@ -27,7 +27,15 @@ fit_tests/         print these first (horn pockets)
 
 A standard 40×20 servo only fits coaxially at the shoulder roll and the elbow. Its spline is about 10 mm from one end, so it sweeps a radius of about 32 mm. The shoulder-yaw cylinder (Ø48), the forearm (about Ø56) and the wrist lobes are too small for that.
 
-**Snip the plastic mounting ears off the micro servos.** They are clamped by the body instead. The standard servos keep their ears, because the DS32xx ears are aluminium.
+**The micro servos keep their mounting ears.** Each micro holder (shoulder yaw, wrist roll, wrist pitch, wrist yaw) has a slot at both ends of the servo pocket for the ears. The slot runs from the end the servo goes in to just past the ears, so the servo slides in with its ears on, and its case top still seats on the same face as before, so the spline hasn't moved. Where the ears reach past the holder wall, the link that holds it has a matching relief about 3 mm deep. The ears aren't screwed down: the holder still clamps the body, and the ears sitting in their slots stop the servo shifting or twisting.
+
+The slots take a normal 23×12 micro servo ear (MG90S, MG92B, SG90): up to 33 mm tip to tip, with the tab's top face about 4.3 mm below the case top. Check yours on `fit_tests/micro_servo_ear_test.stl` first. The standard servos keep their ears too (the DS32xx ears are aluminium).
+
+Two flange screws sat right where an ear has to pass, so they changed (same holes in the cap and the cartridge flange):
+- **Wrist pitch and wrist yaw:** the screw at the corner next to the long end of the servo is now an **M2×12 self-tapping** screw into a 1.6 mm pilot hole in the link (no insert). It goes through the old M3 clearance holes.
+- **Wrist roll:** the screw next to the long end of the servo is now an **M3×12 screw tapped straight into the forearm** (2.5 mm pilot hole, no insert).
+
+![Micro servo ear slots](../../Assets/micro_servo_ear_slots.png)
 
 ### Torque, rough numbers
 
@@ -102,8 +110,10 @@ It needs supports in either orientation.
 | Micro 23×12 servo | 4 | Shoulder yaw, wrist roll, pitch, yaw |
 | 6803-2RS (17×26×5) | 3 | Roll, wrist-pitch and wrist-yaw idlers |
 | 6805-2RS (25×37×7) | 2 | Shoulder yaw, wrist roll |
-| M3 heat-set inserts (hole Ø4.0) | 42 | incl. 2 in the shoulder-yaw horn plate key and 2 in the upper-arm pocket floor |
-| M3×10 socket head | 13 | Cartridge flanges (roll, wrist roll, wrist pitch, wrist yaw) |
+| M3 heat-set inserts (hole Ø4.0) | 39 | incl. 2 in the shoulder-yaw horn plate key and 2 in the upper-arm pocket floor |
+| M3×10 socket head | 10 | Cartridge flanges (roll 4, wrist roll 2, wrist pitch 2, wrist yaw 2) |
+| M3×12 socket head | 1 | Wrist-roll flange, the screw next to the long end of the servo: tapped straight into the forearm |
+| M2×12 self-tapping | 2 | Wrist pitch and wrist yaw flanges, the screw next to the long end of the servo |
 | M3×10 countersunk | 4 | Elbow retaining ring |
 | M3×8 socket head | 6 | Roll ear → horn plate (4), shoulder-pitch hub (2) |
 | M3×8 countersunk | 3 | Shoulder-roll idler pin flange |
@@ -115,7 +125,7 @@ It needs supports in either orientation.
 ## Printing
 
 - The 0.4 mm nozzle is fine. Use at least 4 walls; everything was designed with 1.6 mm walls.
-- Print the horn pocket tests in `fit_tests/` first.
+- Print the fit tests in `fit_tests/` first: the two horn pocket tests and `micro_servo_ear_test.stl` (drop a micro servo in from the open side with its ears on: the case top should touch the plate and the ears should sit free in the slots).
 - Bearing seats are bore = OD + 0.10 mm (a light press fit). The M3 insert holes are Ø4.0.
 - Cartridges slide into their pockets with 0.25 mm clearance per side.
 - The cable channels in the cartridges print as short bridges over the flange, so no supports are needed.
@@ -123,9 +133,9 @@ It needs supports in either orientation.
 ## How each joint goes together
 
 **Yoke joints (shoulder roll, wrist pitch, wrist yaw), loaded from the back**
-1. Press heat inserts into the link's flange face, the horn plate (4) and, for shoulder roll only, the idler ear (3).
-2. Slide the cartridge into the host link from the back face and drop the servo in, spline first. Its case top seats against the front ring. **Feed the lead into the cable channel at the spline end, round the bearing and out of the exit slot.**
-3. Press the bearing into the cap. Lay the lead in the cap groove, then screw cap + cartridge flange to the link with the long screws.
+1. Press heat inserts into the link's flange face, the horn plate (4) and, for shoulder roll only, the idler ear (3). On the wrists, the small hole next to the long end of the servo pocket gets no insert: it is the pilot for the M2 screw.
+2. Slide the cartridge into the host link from the back face and drop the servo in, spline first, with its ears in the slots at each end. Its case top seats against the front ring. **Feed the lead into the cable channel at the spline end, round the bearing and out of the exit slot.**
+3. Press the bearing into the cap. Lay the lead in the cap groove, then screw cap + cartridge flange to the link with the long screws (on the wrists, the M2×12 self-tapper goes in the corner next to the long end of the servo).
 4. Screw the horn into the horn plate's pocket. Push it onto the spline with the plate flush in the front ring, then fit the centre screw.
 5. Slide the yoke over. Screw through the drive ear into the plate inserts.
 6. Push the idler pin through the other ear into the bearing.
@@ -137,8 +147,8 @@ It needs supports in either orientation.
 Parts in `actuators/shoulder_yaw/`: `cartridge`, `hornplate`, and the upper arm itself (`shoulder_yaw_link`, a print-oriented copy of `links/*_shoulder_yaw_link.stl`). There is no back cap any more: the floor of the upper-arm pocket does that job.
 
 1. Press 2 M3 inserts into the pocket floor in the top of the upper arm, and 2 into the end face of the horn plate's hex key.
-2. Put the servo in the cartridge, spline towards the big ring. Fold the lead out through the notch at the spline end.
-3. Lower the cartridge into the top of the upper arm, ring up, flush with the top face. Lay the lead in the floor groove and push the plug out through the channel in the side of the arm.
+2. Put the servo in the cartridge, spline towards the big ring, sliding its ears down the slots at each end. Fold the lead out through the notch at the spline end.
+3. Lower the cartridge into the top of the upper arm, ring up, flush with the top face. The ears go down the reliefs at each end of the pocket. Lay the lead in the floor groove and push the plug out through the channel in the side of the arm.
 4. From the top, fit 2× M3×30 down through the counterbored holes in the cartridge lugs (they sit just under the bearing seat) into the floor inserts.
 5. Press the 6805 into the cartridge's top ring. Screw the cross horn into the horn plate, push the plate through the bearing onto the spline and fit the centre screw through the key.
 6. Offer the upper arm up to the roll link: the hex key goes into the socket in the bottom of the roll link.
@@ -147,9 +157,9 @@ Parts in `actuators/shoulder_yaw/`: `cartridge`, `hornplate`, and the upper arm 
 The arm hangs from the roll link through the horn plate and the 6805. The servo takes only the yaw torque. Checked on the assembled parts at yaw 0, ±60 and ±150: nothing touches. The cartridge lifts straight out of the upper arm and the key pulls straight out of the socket.
 
 **Wrist roll, loaded from the front with a bearing cap**
-1. Put the cartridge in the forearm end. Lay the servo lead in the floor groove and out of the exit slot, then push the servo in.
+1. Put the cartridge in the forearm end. Lay the servo lead in the floor groove and out of the exit slot, then push the servo in, bottom first, with its ears in the slots at each end.
 2. Put the 6805 in the cap, then fit the horn plate and centre screw.
-3. Screw cap + flange down.
+3. Screw cap + flange down. The screw next to the long end of the servo goes straight into the forearm (no insert): use an M3×12.
 4. From inside the wrist-roll cup, fit 4× M3×6 through the base into the plate.
 
 **Elbow, horn direct**
@@ -169,6 +179,7 @@ The arm hangs from the roll link through the horn plate and the 6805. The servo 
 - **Shoulder pitch hub.** The hub assumes the torso servo's horn sits about 2 mm inboard of the pitch link face (y ≈ −2 in the G1 frame). That is a best reading of the shoulder-block pocket, so check it against your torso.
 - **Elbow and shoulder pitch have no extra support bearing.** They are single-sided (cantilever) joints. The servo's own ball bearings carry the side load, which is small.
 - **Servo lead exits.** The channels are sized for a flat 3-wire lead about 4.5 × 1.4 mm (standard) or 3.6 × 1.1 mm (micro). A servo with a large rubber grommet where the lead leaves the case may need the grommet trimmed.
+- **Micro servo ears.** Print `fit_tests/micro_servo_ear_test.stl` and try your servo in it. If the ears catch, change `EAR_OUT` (how far the slot runs past each end of the body), `EAR_TOP` / `EAR_BOT` (where the slot ends, from the case top) at the top of `tools/arm_fixes/ear_slots.py` and re-run it (see below). The wall between the wrist slot and the M2 pilot hole is about 0.9 mm, so print the wrist pitch link with at least 4 walls.
 - **Ears.** The wrist-roll and wrist-yaw links were thin 1.5 mm shells. Their ears are thickened inward, which can't be seen from outside, so they can hold the plate screws and the idler pin.
 
 ## Changing the horn pockets, cable channels or reinforcement
@@ -188,3 +199,16 @@ python check3.py left       # clashes at several yaw angles, insertion paths, el
 ```
 
 It needs numpy, scipy and scikit-image. The horn sizes are in `HORN` and the cable channel sizes are in `WIRE`, both at the top of `jobs.py`. The reinforcement thickness, clearance and roll range are at the top of `reinforce.py`. Copy the results from `out/` over `STL/arms/`.
+
+The micro-servo ear slots were added last, with exact mesh booleans on the release before them (git commit `6736555`), so nothing else on those parts moved:
+
+```
+cd tools/arm_fixes
+git -C ../.. worktree add /tmp/openg1_6736555 6736555    # the arm STLs before the ear slots
+export ARMS_SRC=/tmp/openg1_6736555/STL/arms
+export ARMS_OUT=$PWD/out_ears
+python ear_slots.py          # 4 micro cartridges + 3 links per side, and fit_tests/micro_servo_ear_test.stl
+python ear_slots.py check    # servo with ears (32.2/32.5/33 mm) at home and sliding in; walls round every new cut
+```
+
+It needs numpy, trimesh and manifold3d. The slot sizes (`EAR_OUT`, `EAR_TOP`, `EAR_BOT`) and the servo model (`SERVO`) are at the top of `ear_slots.py`. Copy the results from `out_ears/` over `STL/arms/`.
