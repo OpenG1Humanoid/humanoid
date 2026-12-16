@@ -1,0 +1,142 @@
+{
+ "front_panel": {
+  "face_down_in_torso_frame": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "support_area_cm2": 35.6,
+  "bed_contact_cm2": 8.5,
+  "size_mm": [
+   79.3,
+   213.8,
+   216.8
+  ]
+ },
+ "back_panel": {
+  "face_down_in_torso_frame": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "support_area_cm2": 23.7,
+  "bed_contact_cm2": 8.4,
+  "size_mm": [
+   70.4,
+   213.8,
+   216.6
+  ]
+ },
+ "top_panel": {
+  "face_down_in_torso_frame": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "support_area_cm2": 48.7,
+  "bed_contact_cm2": 6.4,
+  "size_mm": [
+   144.6,
+   68.8,
+   89.5
+  ]
+ },
+ "shoulder_block_L": {
+  "face_down_in_torso_frame": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "support_area_cm2": 52.2,
+  "bed_contact_cm2": 15.7,
+  "size_mm": [
+   140.7,
+   71.0,
+   58.6
+  ]
+ },
+ "shoulder_block_R": {
+  "face_down_in_torso_frame": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "support_area_cm2": 51.8,
+  "bed_contact_cm2": 15.2,
+  "size_mm": [
+   140.7,
+   71.0,
+   58.6
+  ]
+ },
+ "hatch_L": {
+  "face_down_in_torso_frame": [
+   0.0,
+   -0.96,
+   -0.28
+  ],
+  "support_area_cm2": 0.0,
+  "bed_contact_cm2": 20.6,
+  "size_mm": [
+   63.7,
+   52.7,
+   12.8
+  ]
+ },
+ "hatch_R": {
+  "face_down_in_torso_frame": [
+   0.0,
+   0.96,
+   -0.28
+  ],
+  "support_area_cm2": 0.0,
+  "bed_contact_cm2": 21.1,
+  "size_mm": [
+   63.7,
+   52.7,
+   12.9
+  ]
+ },
+ "bottom_plate": {
+  "face_down_in_torso_frame": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "support_area_cm2": 0.8,
+  "bed_contact_cm2": 120.7,
+  "size_mm": [
+   107.0,
+   126.0,
+   7.0
+  ]
+ },
+ "compute_tray": {
+  "face_down_in_torso_frame": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "support_area_cm2": 0.0,
+  "bed_contact_cm2": 122.8,
+  "size_mm": [
+   114.0,
+   124.0,
+   4.0
+  ]
+ },
+ "driver_tray": {
+  "face_down_in_torso_frame": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "support_area_cm2": 0.0,
+  "bed_contact_cm2": 133.1,
+  "size_mm": [
+   114.0,
+   124.0,
+   4.0
+  ]
+ }
+}

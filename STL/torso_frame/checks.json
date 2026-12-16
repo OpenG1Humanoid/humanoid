@@ -1,0 +1,241 @@
+{
+ "parts": {
+  "front_panel": {
+   "watertight": true,
+   "shells": 1,
+   "winding_ok": true,
+   "vol_cm3": 205.8,
+   "triangles": 248580,
+   "size_mm": [
+    79.3,
+    213.8,
+    216.8
+   ],
+   "fits_220x220x250": true,
+   "manifold_status": "No error"
+  },
+  "back_panel": {
+   "watertight": true,
+   "shells": 1,
+   "winding_ok": true,
+   "vol_cm3": 202.5,
+   "triangles": 155384,
+   "size_mm": [
+    70.4,
+    213.8,
+    216.6
+   ],
+   "fits_220x220x250": true,
+   "manifold_status": "No error"
+  },
+  "top_panel": {
+   "watertight": true,
+   "shells": 1,
+   "winding_ok": true,
+   "vol_cm3": 81.6,
+   "triangles": 100850,
+   "size_mm": [
+    144.6,
+    89.5,
+    68.8
+   ],
+   "fits_220x220x250": true,
+   "manifold_status": "No error"
+  },
+  "shoulder_block_L": {
+   "watertight": true,
+   "shells": 1,
+   "winding_ok": true,
+   "vol_cm3": 129.5,
+   "triangles": 139810,
+   "size_mm": [
+    140.7,
+    58.6,
+    71.0
+   ],
+   "fits_220x220x250": true,
+   "manifold_status": "No error"
+  },
+  "shoulder_block_R": {
+   "watertight": true,
+   "shells": 1,
+   "winding_ok": true,
+   "vol_cm3": 129.5,
+   "triangles": 144596,
+   "size_mm": [
+    140.7,
+    58.6,
+    71.0
+   ],
+   "fits_220x220x250": true,
+   "manifold_status": "No error"
+  },
+  "hatch_L": {
+   "watertight": true,
+   "shells": 1,
+   "winding_ok": true,
+   "vol_cm3": 16.8,
+   "triangles": 29400,
+   "size_mm": [
+    63.7,
+    23.0,
+    53.5
+   ],
+   "fits_220x220x250": true,
+   "manifold_status": "No error"
+  },
+  "hatch_R": {
+   "watertight": true,
+   "shells": 1,
+   "winding_ok": true,
+   "vol_cm3": 16.8,
+   "triangles": 23714,
+   "size_mm": [
+    63.7,
+    23.0,
+    53.5
+   ],
+   "fits_220x220x250": true,
+   "manifold_status": "No error"
+  },
+  "bottom_plate": {
+   "watertight": true,
+   "shells": 1,
+   "winding_ok": true,
+   "vol_cm3": 85.2,
+   "triangles": 19358,
+   "size_mm": [
+    107.0,
+    126.0,
+    7.0
+   ],
+   "fits_220x220x250": true,
+   "manifold_status": "No error"
+  },
+  "compute_tray": {
+   "watertight": true,
+   "shells": 1,
+   "winding_ok": true,
+   "vol_cm3": 49.7,
+   "triangles": 9402,
+   "size_mm": [
+    4.0,
+    124.0,
+    114.0
+   ],
+   "fits_220x220x250": true,
+   "manifold_status": "No error"
+  },
+  "driver_tray": {
+   "watertight": true,
+   "shells": 1,
+   "winding_ok": true,
+   "vol_cm3": 53.8,
+   "triangles": 34442,
+   "size_mm": [
+    4.0,
+    124.0,
+    114.0
+   ],
+   "fits_220x220x250": true,
+   "manifold_status": "No error"
+  }
+ },
+ "overlaps_mm3": [],
+ "removal_max_overlap_mm3": {
+  "front_panel": 0.0,
+  "back_panel": 0.0,
+  "top_panel": 0.0,
+  "shoulder_block_L": 0.0,
+  "shoulder_block_R": 0.0
+ },
+ "outer_surface_vs_original": {
+  "front_panel": {
+   "points": 58748,
+   "median_mm": 0.029,
+   "p95_mm": 0.661,
+   "max_mm": 3.581,
+   "share_within_0_2mm": 0.824
+  },
+  "back_panel": {
+   "points": 34272,
+   "median_mm": 0.057,
+   "p95_mm": 0.687,
+   "max_mm": 2.328,
+   "share_within_0_2mm": 0.768
+  },
+  "top_panel": {
+   "points": 8332,
+   "median_mm": 0.023,
+   "p95_mm": 0.774,
+   "max_mm": 3.469,
+   "share_within_0_2mm": 0.808
+  },
+  "shoulder_block_L": {
+   "points": 21089,
+   "median_mm": 0.037,
+   "p95_mm": 0.589,
+   "max_mm": 2.614,
+   "share_within_0_2mm": 0.825
+  },
+  "shoulder_block_R": {
+   "points": 21502,
+   "median_mm": 0.037,
+   "p95_mm": 0.591,
+   "max_mm": 2.792,
+   "share_within_0_2mm": 0.82
+  }
+ },
+ "walls": {
+  "front_panel": {
+   "p1_mm": 2.15,
+   "min_mm": 0.12,
+   "share_below_1mm": 0.0005
+  },
+  "back_panel": {
+   "p1_mm": 2.98,
+   "min_mm": 0.83,
+   "share_below_1mm": 0.0005
+  },
+  "top_panel": {
+   "p1_mm": 1.74,
+   "min_mm": 0.09,
+   "share_below_1mm": 0.0028
+  },
+  "shoulder_block_L": {
+   "p1_mm": 2.86,
+   "min_mm": 0.11,
+   "share_below_1mm": 0.0052
+  },
+  "shoulder_block_R": {
+   "p1_mm": 2.41,
+   "min_mm": 0.1,
+   "share_below_1mm": 0.006
+  },
+  "hatch_L": {
+   "p1_mm": 0.96,
+   "min_mm": 0.07,
+   "share_below_1mm": 0.0156
+  },
+  "hatch_R": {
+   "p1_mm": 0.96,
+   "min_mm": 0.1,
+   "share_below_1mm": 0.0144
+  },
+  "bottom_plate": {
+   "p1_mm": 3.48,
+   "min_mm": 1.51,
+   "share_below_1mm": 0.0
+  },
+  "compute_tray": {
+   "p1_mm": 4.0,
+   "min_mm": 3.96,
+   "share_below_1mm": 0.0
+  },
+  "driver_tray": {
+   "p1_mm": 4.0,
+   "min_mm": 0.98,
+   "share_below_1mm": 0.0004
+  }
+ }
+}
