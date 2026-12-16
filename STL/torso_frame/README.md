@@ -18,6 +18,26 @@ edges were ragged and the outer skin was faceted. They are now rebuilt from a sm
 - A stray 1.7 mm lip under the hatch opening on the shoulder blocks is gone.
 - The bottom lip of the front/back panels starts ~3 mm above the waist plate instead of ~0.5 mm.
 
+### Shoulder pitch servo lead
+
+![shoulder pitch cable route](../../Assets/shoulder_pitch_cable.png)
+
+The shoulder pitch servo (DS3235) lies on its side in the shoulder block with its far end towards the
+back. Its lead comes out of that end, low down. It now runs **into the torso**:
+
+1. A **groove** 2.8 mm deep runs behind the far end of the servo, from where the lead comes out back
+   towards the hatch side and down past the bottom of the case.
+2. A **drop shaft** (11 × 13 mm) goes from under the far end of the servo straight down through the
+   cradle floor into the torso, between the 2020 top rail and the back crossbar. The plug goes through it.
+
+Fitting: push the plug down the shaft first, lay the lead in the groove, then slide the servo into its
+pocket and close the hatch. The old slot that led the cable out to the shoulder face, under the turning
+arm, has been filled, so the hatch is now solid there.
+
+Checked on both sides: the lead has at least 1.35 mm all round along the whole route with the servo in
+place, a 7.6 × 3.5 mm servo plug passes down the shaft with 2.7 mm to spare, and the shaft is 5.5 mm
+clear of the aluminium.
+
 Screw holes, countersinks, insert bosses, the neck hole, shoulder servo pockets, bar pads and tray
 holes are all in the same places as before. **Hardware list is unchanged.**
 

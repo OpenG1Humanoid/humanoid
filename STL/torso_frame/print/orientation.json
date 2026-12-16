@@ -47,7 +47,7 @@
    -1.0,
    0.0
   ],
-  "support_area_cm2": 52.2,
+  "support_area_cm2": 53.1,
   "bed_contact_cm2": 15.7,
   "size_mm": [
    140.7,
@@ -61,8 +61,8 @@
    1.0,
    0.0
   ],
-  "support_area_cm2": 51.8,
-  "bed_contact_cm2": 15.2,
+  "support_area_cm2": 53.0,
+  "bed_contact_cm2": 15.1,
   "size_mm": [
    140.7,
    71.0,
@@ -76,7 +76,7 @@
    -0.28
   ],
   "support_area_cm2": 0.0,
-  "bed_contact_cm2": 20.6,
+  "bed_contact_cm2": 20.8,
   "size_mm": [
    63.7,
    52.7,
@@ -90,7 +90,7 @@
    -0.28
   ],
   "support_area_cm2": 0.0,
-  "bed_contact_cm2": 21.1,
+  "bed_contact_cm2": 20.4,
   "size_mm": [
    63.7,
    52.7,

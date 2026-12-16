@@ -46,8 +46,8 @@
    "watertight": true,
    "shells": 1,
    "winding_ok": true,
-   "vol_cm3": 129.5,
-   "triangles": 139810,
+   "vol_cm3": 128.7,
+   "triangles": 141106,
    "size_mm": [
     140.7,
     58.6,
@@ -60,8 +60,8 @@
    "watertight": true,
    "shells": 1,
    "winding_ok": true,
-   "vol_cm3": 129.5,
-   "triangles": 144596,
+   "vol_cm3": 128.7,
+   "triangles": 146484,
    "size_mm": [
     140.7,
     58.6,
@@ -74,8 +74,8 @@
    "watertight": true,
    "shells": 1,
    "winding_ok": true,
-   "vol_cm3": 16.8,
-   "triangles": 29400,
+   "vol_cm3": 17.0,
+   "triangles": 28464,
    "size_mm": [
     63.7,
     23.0,
@@ -88,8 +88,8 @@
    "watertight": true,
    "shells": 1,
    "winding_ok": true,
-   "vol_cm3": 16.8,
-   "triangles": 23714,
+   "vol_cm3": 17.0,
+   "triangles": 23140,
    "size_mm": [
     63.7,
     23.0,
@@ -172,18 +172,18 @@
    "share_within_0_2mm": 0.808
   },
   "shoulder_block_L": {
-   "points": 21089,
+   "points": 21099,
    "median_mm": 0.037,
-   "p95_mm": 0.589,
+   "p95_mm": 0.587,
    "max_mm": 2.614,
    "share_within_0_2mm": 0.825
   },
   "shoulder_block_R": {
-   "points": 21502,
+   "points": 21456,
    "median_mm": 0.037,
-   "p95_mm": 0.591,
+   "p95_mm": 0.588,
    "max_mm": 2.792,
-   "share_within_0_2mm": 0.82
+   "share_within_0_2mm": 0.821
   }
  },
  "walls": {
@@ -203,24 +203,24 @@
    "share_below_1mm": 0.0028
   },
   "shoulder_block_L": {
-   "p1_mm": 2.86,
-   "min_mm": 0.11,
-   "share_below_1mm": 0.0052
+   "p1_mm": 2.84,
+   "min_mm": 0.02,
+   "share_below_1mm": 0.0056
   },
   "shoulder_block_R": {
-   "p1_mm": 2.41,
-   "min_mm": 0.1,
-   "share_below_1mm": 0.006
+   "p1_mm": 3.64,
+   "min_mm": 0.12,
+   "share_below_1mm": 0.0056
   },
   "hatch_L": {
-   "p1_mm": 0.96,
-   "min_mm": 0.07,
-   "share_below_1mm": 0.0156
+   "p1_mm": 0.97,
+   "min_mm": 0.03,
+   "share_below_1mm": 0.014
   },
   "hatch_R": {
    "p1_mm": 0.96,
-   "min_mm": 0.1,
-   "share_below_1mm": 0.0144
+   "min_mm": 0.07,
+   "share_below_1mm": 0.0136
   },
   "bottom_plate": {
    "p1_mm": 3.48,
