@@ -32,18 +32,22 @@ servo lies on its side, spline end to the front, far end to the back of the tors
   only at the bottom, so the ears hit the pocket for the last 10 mm.
 - **Ear screws.** 4 × **M3 heat-set inserts** (hole Ø4.0 × 6 mm) in the seat under the ear holes. Fit
   **M3×8** socket heads down through the ears with the hatch off. There is a straight run down to each one.
-- **Lead.** It leaves the far end face of the servo below the ears. Behind that face there is a 5.5 mm cable
-  bay covering the whole lower part of the face (so it doesn't matter how high your lead comes out). It
-  runs down to the floor of the block, where an 11 × 13.5 mm **drop shaft** goes through into the torso,
-  between the 2020 top rail and the back crossbar. The plug fits down the shaft.
+- **Lead.** It leaves the end face of the servo away from the spline (the back end), and that whole face
+  is open now, top to bottom. If it comes out up by the spline face (above the ears), it lies in the ear slot,
+  then runs down a 6 mm side channel next to the servo, past the far ear and its insert. If it comes out
+  lower down, it goes straight into the 5.5 mm cable bay behind the face. Both lead to an 11 × 13.5 mm
+  **drop shaft** through the floor of the block into the torso, between the 2020 top rail and the back
+  crossbar. The plug fits down the shaft.
 
-Fitting: push the plug down the bay and shaft, slide the servo in with the lead lying in the bay, screw
+![far end openings](../../Assets/shoulder_pitch_far_end.png)
+
+Fitting: push the plug down the side channel or bay and out through the shaft, slide the servo in with the lead lying in it, screw
 the ears down, then fit the hatch. The block's bolt counterbores are now Ø9.6 (was 10.5) so there is more
 wall round the back inserts. The M5 socket heads still fit.
 
 Checked on both sides with a servo model that includes the ears and spline boss: it slides in from 40 mm
-out without touching anything and seats clear of the hatch. The lead has at least 1 mm all round from
-anywhere on the lower far end face down into the torso, the plug clears the shaft by 1.5 mm, and the
+out without touching anything and seats clear of the hatch. The lead has at least 0.9 mm all round from
+anywhere on the far end face (above or below the ears) down into the torso, the plug clears the shaft by 1.5 mm, and the
 route is 1.6 mm clear of the aluminium. The insert walls are 1.6–2.6 mm, with a 1.8–3 mm floor.
 
 Screw holes, countersinks, insert bosses, the neck hole, shoulder servo pockets, bar pads and tray
