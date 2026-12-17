@@ -25,30 +25,27 @@ edges were ragged and the outer skin was faceted. They are now rebuilt from a sm
 
 The pocket now fits a real DS3235 / DS3218 with its mounting ears on (drawing: 40 × 20 × 38.5 mm case,
 ears 54.5 mm tip to tip, holes 49.5 × 10 mm, underside of the ears 27.7 mm above the case bottom). The
-servo lies on its side, spline end to the front, far end to the back of the torso.
+servo lies on its side, spline end (and the lead) towards the front of the torso.
 
 - **Ear slot.** A 20.4 mm wide slot runs from the hatch face down to a seat 0.1 mm under the ears, so the
   servo slides straight in from the hatch side with its ears on and stops on them. Before, the ear slot was
   only at the bottom, so the ears hit the pocket for the last 10 mm.
 - **Ear screws.** 4 × **M3 heat-set inserts** (hole Ø4.0 × 6 mm) in the seat under the ear holes. Fit
   **M3×8** socket heads down through the ears with the hatch off. There is a straight run down to each one.
-- **Lead.** It leaves the end face of the servo away from the spline (the back end), and that whole face
-  is open now, top to bottom. If it comes out up by the spline face (above the ears), it lies in the ear slot,
-  then runs down a 6 mm side channel next to the servo, past the far ear and its insert. If it comes out
-  lower down, it goes straight into the 5.5 mm cable bay behind the face. Both lead to an 11 × 13.5 mm
-  **drop shaft** through the floor of the block into the torso, between the 2020 top rail and the back
-  crossbar. The plug fits down the shaft.
+- **Lead.** Like every hobby servo, the lead comes out of the end face under the output shaft (the spline
+  end, towards the front of the robot), low down below the ears. Behind the lower part of that face there is
+  a 5.5 mm cable bay. It runs down to the floor of the block, where an 11 × 13.5 mm **drop shaft** goes
+  through into the torso, outboard of the 2020 top rail and behind the front crossbar. The plug fits down
+  the shaft. The far end of the servo is closed.
 
-![far end openings](../../Assets/shoulder_pitch_far_end.png)
-
-Fitting: push the plug down the side channel or bay and out through the shaft, slide the servo in with the lead lying in it, screw
+Fitting: push the plug down the cable bay and out through the shaft, slide the servo in with the lead lying in the bay, screw
 the ears down, then fit the hatch. The block's bolt counterbores are now Ø9.6 (was 10.5) so there is more
 wall round the back inserts. The M5 socket heads still fit.
 
 Checked on both sides with a servo model that includes the ears and spline boss: it slides in from 40 mm
 out without touching anything and seats clear of the hatch. The lead has at least 0.9 mm all round from
-anywhere on the far end face (above or below the ears) down into the torso, the plug clears the shaft by 1.5 mm, and the
-route is 1.6 mm clear of the aluminium. The insert walls are 1.6–2.6 mm, with a 1.8–3 mm floor.
+anywhere on the lower part of the spline-end face down into the torso, the plug clears the shaft by 1.4 mm, and the
+route is 2 mm clear of the aluminium. The insert walls are 1.6–2.6 mm, with a 1.8–3 mm floor.
 
 Screw holes, countersinks, insert bosses, the neck hole, shoulder servo pockets, bar pads and tray
 holes are all in the same places as before. **Extra hardware:** 8 × M3 heat-set inserts and 8 × M3×8 socket heads (4 of each per shoulder) for the shoulder pitch servo ears.
