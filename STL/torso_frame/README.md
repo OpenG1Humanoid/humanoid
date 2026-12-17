@@ -34,7 +34,7 @@ servo lies on its side, spline end (and the lead) towards the front of the torso
   **M3×8** socket heads down through the ears with the hatch off. There is a straight run down to each one.
 - **Lead.** Like every hobby servo, the lead comes out of the end face under the output shaft (the spline
   end, towards the front of the robot), low down below the ears. Behind the lower part of that face there is
-  a 5.5 mm cable bay. It runs down to the floor of the block, where an 11 × 13.5 mm **drop shaft** goes
+  a 12 mm cable bay, the full width of the servo. It runs down to the floor of the block, where a 14.5 × 17.5 mm **drop shaft** goes
   through into the torso, outboard of the 2020 top rail and behind the front crossbar. The plug fits down
   the shaft. The far end of the servo is closed.
 
@@ -44,7 +44,7 @@ wall round the back inserts. The M5 socket heads still fit.
 
 Checked on both sides with a servo model that includes the ears and spline boss: it slides in from 40 mm
 out without touching anything and seats clear of the hatch. The lead has at least 0.9 mm all round from
-anywhere on the lower part of the spline-end face down into the torso, the plug clears the shaft by 1.4 mm, and the
+anywhere on the lower part of the spline-end face down into the torso, the plug clears the shaft by 1 mm, and the
 route is 2 mm clear of the aluminium. The insert walls are 1.6–2.6 mm, with a 1.8–3 mm floor.
 
 Screw holes, countersinks, insert bosses, the neck hole, shoulder servo pockets, bar pads and tray

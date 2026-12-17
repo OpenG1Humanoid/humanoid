@@ -46,8 +46,8 @@
    "watertight": true,
    "shells": 1,
    "winding_ok": true,
-   "vol_cm3": 129.5,
-   "triangles": 141986,
+   "vol_cm3": 130.9,
+   "triangles": 143308,
    "size_mm": [
     140.7,
     58.6,
@@ -60,8 +60,8 @@
    "watertight": true,
    "shells": 1,
    "winding_ok": true,
-   "vol_cm3": 129.5,
-   "triangles": 147632,
+   "vol_cm3": 130.9,
+   "triangles": 149448,
    "size_mm": [
     140.7,
     58.6,
@@ -172,18 +172,18 @@
    "share_within_0_2mm": 0.808
   },
   "shoulder_block_L": {
-   "points": 21071,
+   "points": 21101,
    "median_mm": 0.037,
-   "p95_mm": 0.587,
+   "p95_mm": 0.588,
    "max_mm": 2.614,
    "share_within_0_2mm": 0.825
   },
   "shoulder_block_R": {
-   "points": 21481,
+   "points": 21485,
    "median_mm": 0.037,
-   "p95_mm": 0.588,
+   "p95_mm": 0.592,
    "max_mm": 2.792,
-   "share_within_0_2mm": 0.821
+   "share_within_0_2mm": 0.82
   }
  },
  "walls": {
@@ -203,14 +203,14 @@
    "share_below_1mm": 0.0028
   },
   "shoulder_block_L": {
-   "p1_mm": 2.15,
-   "min_mm": 0.09,
-   "share_below_1mm": 0.0056
+   "p1_mm": 2.0,
+   "min_mm": 0.05,
+   "share_below_1mm": 0.0068
   },
   "shoulder_block_R": {
-   "p1_mm": 2.01,
-   "min_mm": 0.03,
-   "share_below_1mm": 0.0068
+   "p1_mm": 1.79,
+   "min_mm": 0.06,
+   "share_below_1mm": 0.0064
   },
   "hatch_L": {
    "p1_mm": 0.97,

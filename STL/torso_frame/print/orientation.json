@@ -47,8 +47,8 @@
    -1.0,
    0.0
   ],
-  "support_area_cm2": 49.6,
-  "bed_contact_cm2": 17.1,
+  "support_area_cm2": 51.3,
+  "bed_contact_cm2": 17.7,
   "size_mm": [
    140.7,
    71.0,
@@ -61,8 +61,8 @@
    1.0,
    0.0
   ],
-  "support_area_cm2": 49.2,
-  "bed_contact_cm2": 16.3,
+  "support_area_cm2": 51.1,
+  "bed_contact_cm2": 17.1,
   "size_mm": [
    140.7,
    71.0,
