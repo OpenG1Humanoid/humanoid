@@ -69,7 +69,7 @@ Every joint uses the plastic **4-arm cross horn** that comes in the servo's bag.
 
 | Pocket | Hub | Arm width (root → tip) | Depth | Where |
 |---|---|---|---|---|
-| Standard | Ø14.0 | 9.2 → 7.2 mm | 3.0 mm (elbow disc: 5.2) | shoulder roll plate, shoulder pitch hub, elbow disc |
+| Standard | Ø18.0 | 10.6 → 8.4 mm | 3.0 mm (elbow disc: 5.2) | shoulder roll plate, shoulder pitch hub, elbow disc |
 | Micro | Ø8.0 | 6.0 → 4.6 mm | 2.2 mm | shoulder yaw, wrist roll, wrist pitch, wrist yaw plates |
 
 - The pocket has a **round hub**, because real horns have a round hub that is wider than the arms.
