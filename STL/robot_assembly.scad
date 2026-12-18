@@ -20,11 +20,11 @@ r_wrist_yaw = 0; // [-92:1:92]
 show_left = true;
 show_right = true;
 show_legs = true;
-show_torso = true;
-show_head = true;
+show_torso = false;
+show_head = false;
 knee_variant = "ankle"; // [ankle, integrated]
 pelvis_variant = "waist"; // [waist, integrated]
-show_links = true;
+show_links = false;
 show_actuators = true;
 links_transparent = false;
 /* [Hidden] */

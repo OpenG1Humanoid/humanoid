@@ -59,6 +59,7 @@ module left_wrist_roll_link(){
 module left_elbow_link(){
   multmatrix([[1.000000,0.000000,0.000000,15.783000],[0.000000,1.000000,0.000000,0.000000],[0.000000,0.000000,1.000000,-80.518000],[0.000000,0.000000,0.000000,1.000000]]) rotate(a=l_elbow, v=[0,1,0]) {
     if (show_links) link_col() import("left/links/left_elbow_link.stl", convexity=10);
+    if (show_actuators) color([0.95,0.85,0.2]) multmatrix([[1.000000,-0.000000,0.000000,0.000000],[0.000000,0.000000,-1.000000,22.640060],[0.000000,1.000000,0.000000,0.000000],[0.000000,0.000000,0.000000,1.000000]]) import("left/actuators/elbow/left_elbow_horn_clamp.stl", convexity=10);
     if (show_actuators) {
       color([0.2,0.6,0.9]) multmatrix([[0.000000,0.000000,-1.000000,99.570101],[0.000000,1.000000,0.000000,5.162960],[1.000000,0.000000,0.000000,-9.895393],[0.000000,0.000000,0.000000,1.000000]]) import("left/actuators/wrist_roll/left_wrist_roll_cap.stl", convexity=10);
       color([0.95,0.55,0.15]) multmatrix([[0.000000,0.000000,-1.000000,85.972095],[0.000000,1.000000,0.000000,5.163204],[1.000000,0.000000,0.000000,-9.895439],[0.000000,0.000000,0.000000,1.000000]]) import("left/actuators/wrist_roll/left_wrist_roll_cartridge.stl", convexity=10);
@@ -83,6 +84,7 @@ module left_shoulder_roll_link(){
     if (show_actuators) {
       color([0.3,0.8,0.3]) multmatrix([[0.000000,0.000000,-1.000000,30.602095],[-0.615659,0.788012,0.000000,0.000000],[0.788012,0.615659,0.000000,0.000000],[0.000000,0.000000,0.000000,1.000000]]) import("left/actuators/shoulder_roll/left_shoulder_roll_hornplate.stl", convexity=10);
       color([0.3,0.8,0.3]) multmatrix([[-0.707107,-0.707107,0.000000,0.000707],[-0.707107,0.707107,0.000000,6.240707],[0.000000,0.000000,-1.000000,-96.499300],[0.000000,0.000000,0.000000,1.000000]]) import("left/actuators/shoulder_yaw/left_shoulder_yaw_hornplate.stl", convexity=10);
+      color([0.95,0.85,0.2]) multmatrix([[-0.707107,-0.707107,0.000000,0.000707],[-0.707107,0.707107,0.000000,6.240707],[0.000000,0.000000,-1.000000,-112.453067],[0.000000,0.000000,0.000000,1.000000]]) import("left/actuators/shoulder_yaw/left_shoulder_yaw_horn_clamp.stl", convexity=10);
     }
     left_shoulder_yaw_link();
   }
@@ -95,6 +97,7 @@ module left_shoulder_pitch_link(){
       color([0.95,0.55,0.15]) multmatrix([[0.000000,0.000000,1.000000,-21.500114],[-0.374607,-0.927184,0.000000,34.376503],[0.927184,-0.374607,0.000000,-5.859738],[0.000000,0.000000,0.000000,1.000000]]) import("left/actuators/shoulder_roll/left_shoulder_roll_cartridge.stl", convexity=10);
       color([0.8,0.2,0.6]) multmatrix([[0.000000,0.000000,1.000000,-39.900101],[-0.374607,-0.927184,0.000000,38.000874],[0.927184,-0.374607,0.000000,-13.833279],[0.000000,0.000000,0.000000,1.000000]]) import("left/actuators/shoulder_roll/left_shoulder_roll_idler_pin.stl", convexity=10);
       color([0.3,0.8,0.3]) multmatrix([[1.000000,0.000000,0.000000,0.000000],[0.000000,0.000000,-1.000000,8.500289],[0.000000,1.000000,0.000000,0.003860],[0.000000,0.000000,0.000000,1.000000]]) import("left/actuators/shoulder_pitch/left_shoulder_pitch_hornhub.stl", convexity=10);
+      color([0.95,0.85,0.2]) multmatrix([[1.000000,0.000000,0.000000,0.000000],[0.000000,0.000000,-1.000000,-2.004122],[0.000000,1.000000,0.000000,0.003860],[0.000000,0.000000,0.000000,1.000000]]) import("left/actuators/shoulder_pitch/left_shoulder_pitch_horn_clamp.stl", convexity=10);
     }
     left_shoulder_roll_link();
   }
@@ -134,6 +137,7 @@ module right_wrist_roll_link(){
 module right_elbow_link(){
   multmatrix([[1.000000,0.000000,0.000000,15.783000],[0.000000,1.000000,0.000000,0.000000],[0.000000,0.000000,1.000000,-80.518000],[0.000000,0.000000,0.000000,1.000000]]) rotate(a=r_elbow, v=[0,1,0]) {
     if (show_links) link_col() import("right/links/right_elbow_link.stl", convexity=10);
+    if (show_actuators) color([0.95,0.85,0.2]) multmatrix([[1.000000,0.000000,0.000000,0.000000],[0.000000,0.000000,1.000000,-22.640349],[0.000000,-1.000000,0.000000,0.000000],[0.000000,0.000000,0.000000,1.000000]]) import("right/actuators/elbow/right_elbow_horn_clamp.stl", convexity=10);
     if (show_actuators) {
       color([0.2,0.6,0.9]) multmatrix([[0.000000,0.000000,-1.000000,99.570101],[0.000000,1.000000,0.000000,-5.162960],[1.000000,0.000000,0.000000,-9.895632],[0.000000,0.000000,0.000000,1.000000]]) import("right/actuators/wrist_roll/right_wrist_roll_cap.stl", convexity=10);
       color([0.95,0.55,0.15]) multmatrix([[0.000000,0.000000,-1.000000,85.972095],[0.000000,1.000000,0.000000,-5.163212],[1.000000,0.000000,0.000000,-9.895439],[0.000000,0.000000,0.000000,1.000000]]) import("right/actuators/wrist_roll/right_wrist_roll_cartridge.stl", convexity=10);
@@ -158,6 +162,7 @@ module right_shoulder_roll_link(){
     if (show_actuators) {
       color([0.3,0.8,0.3]) multmatrix([[0.000000,0.000000,-1.000000,30.602095],[0.615659,0.788012,0.000000,0.000000],[0.788012,-0.615659,0.000000,0.000000],[0.000000,0.000000,0.000000,1.000000]]) import("right/actuators/shoulder_roll/right_shoulder_roll_hornplate.stl", convexity=10);
       color([0.3,0.8,0.3]) multmatrix([[-0.707107,0.707107,0.000000,0.000707],[0.707107,0.707107,0.000000,-6.240707],[0.000000,0.000000,-1.000000,-96.499300],[0.000000,0.000000,0.000000,1.000000]]) import("right/actuators/shoulder_yaw/right_shoulder_yaw_hornplate.stl", convexity=10);
+      color([0.95,0.85,0.2]) multmatrix([[-0.707107,0.707107,0.000000,0.000707],[0.707107,0.707107,0.000000,-6.240707],[0.000000,0.000000,-1.000000,-112.455281],[0.000000,0.000000,0.000000,1.000000]]) import("right/actuators/shoulder_yaw/right_shoulder_yaw_horn_clamp.stl", convexity=10);
     }
     right_shoulder_yaw_link();
   }
@@ -170,6 +175,7 @@ module right_shoulder_pitch_link(){
       color([0.95,0.55,0.15]) multmatrix([[0.000000,0.000000,1.000000,-21.500099],[0.374607,-0.927184,0.000000,-34.376508],[0.927184,0.374607,0.000000,-5.859750],[0.000000,0.000000,0.000000,1.000000]]) import("right/actuators/shoulder_roll/right_shoulder_roll_cartridge.stl", convexity=10);
       color([0.8,0.2,0.6]) multmatrix([[0.000000,0.000000,1.000000,-39.900101],[0.374607,-0.927184,0.000000,-38.000874],[0.927184,0.374607,0.000000,-13.833279],[0.000000,0.000000,0.000000,1.000000]]) import("right/actuators/shoulder_roll/right_shoulder_roll_idler_pin.stl", convexity=10);
       color([0.3,0.8,0.3]) multmatrix([[1.000000,0.000000,0.000000,0.000000],[0.000000,0.000000,1.000000,-8.500289],[0.000000,-1.000000,0.000000,0.003860],[0.000000,0.000000,0.000000,1.000000]]) import("right/actuators/shoulder_pitch/right_shoulder_pitch_hornhub.stl", convexity=10);
+      color([0.95,0.85,0.2]) multmatrix([[1.000000,0.000000,0.000000,0.000000],[0.000000,0.000000,1.000000,2.002326],[0.000000,-1.000000,0.000000,0.003860],[0.000000,0.000000,0.000000,1.000000]]) import("right/actuators/shoulder_pitch/right_shoulder_pitch_horn_clamp.stl", convexity=10);
     }
     right_shoulder_roll_link();
   }
