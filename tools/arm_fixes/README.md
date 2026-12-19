@@ -15,6 +15,15 @@ Away from the edits, the surface moves by less than about 0.15 mm.
 - `reinforce.py`: thickens the inside of the shoulder roll link's cup, keeping clear of the pitch side swept over the roll range. Run it after `jobs.py`.
 - `reinforce2.py wrist_roll wrist_yaw`: the same inside thickening for the wrist yokes.
 - `newyaw.py horn|cart|yaw|roll <side>`: the shoulder yaw moved into the upper arm. Upper arm: old socket filled, cartridge pocket, floor inserts, wire groove, plug channel. Cartridge: full-height lugs with M3 through-holes. Horn plate: 2 inserts in the key. Roll link (from the original): empty ring and old pocket filled solid, hex socket, 2 M3 holes from the yoke floor. Uses `lugfix.py` (2D outlines), `thicken.py` (smooth inward wall thickening) and the pitch-side sweep from `sweep2.py` (`sw2_<side>_*.npz`).
+- `horn_clamps.py <pre-change STL/arms>`: part-B horn clamps for the shoulder pitch hub, shoulder yaw plate and elbow disc, and the M2 insert holes (plus the elbow recess) in part A. Exact mesh booleans (manifold3d).
+- `ear_reach.py <pre-change STL/arms>`: wrist pitch and wrist roll holders, screw blocks trimmed 3.2 mm on the ear side for servos whose ears sit nearer the case top; `ear_reach.py check <arms>` tests a servo ear over the new range against holder and link.
+- `elbow_cable.py <STL/arms> [elbow] [wrist_roll]`: 11 × 6 mm plug-sized lead holes: from the spline end of the elbow servo pocket straight out of the upper-arm lobe, and from the shaft end of the wrist roll servo pocket straight out of the side of the forearm (holder and link each time); `elbow_cable.py check` tests them against the next link over its range.
+- `yaw_cable_side.py <STL/arms>`: shoulder yaw lead opening in the upper arm moved to the servo's spline end; the old far-end opening filled flush (outside rebuilt from the hull of the wall round it). Run once.
+- `roll_screws.py <STL/arms>`: the roll link's two screw counterbores (yoke floor → yaw key) taken deeper at the same Ø6.6, so M3×16 replaces M3×50.
+- `servo_recess.py <STL/arms>`: room for a taller micro servo body: servo-shaped recess in the wrist pitch cap (down to the 6803), wrist roll holder floor cut out under the servo, wrist roll lead hole 2.6 mm taller.
+- `yaw_6803.py <STL/arms> <7aa2f41 STL/arms>`: shoulder yaw holder and horn plate rebuilt round a 6803-2RS and an MG92B (horn plate in two parts: key + Ø17 journal, and a horn cup under the bearing); upper arm and roll link untouched.
+- `elbow_lead_channel.py <STL/arms>`: a 9 × 4.4 mm slot down the elbow pocket's end wall (holder and upper-arm lobe) so the servo lead and grommet slide down to the lead hole.
+- `wrist_horn_depth.py <STL/arms>`: wrist pitch and wrist roll horn pockets 2 mm deeper for the MG92B's taller spline; the plates' outsides are unchanged (run once).
 - `check3.py <side>` / `asm3.py`: the new parts assembled; overlaps at several yaw angles, insertion paths, elbow parts.
 - `joints.py`, `asm.py`: read `arm_assembly.scad` to get each servo cartridge's spline axis and its cap/link transforms.
 

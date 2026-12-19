@@ -15,6 +15,8 @@ fit_tests/         print these first (horn pockets, micro-servo ear slots)
 
 ![Elbow servo lead exit](../../Assets/elbow_cable_exit.png)
 
+![Elbow lead slot down to the exit hole](../../Assets/elbow_lead_channel.png)
+
 ![Wrist roll servo lead exit](../../Assets/wrist_roll_cable_exit.png)
 
 ## Servos, following the G1 layout
@@ -23,7 +25,7 @@ fit_tests/         print these first (horn pockets, micro-servo ear slots)
 |---|---|---|---|
 | Shoulder pitch | Torso shoulder block (your existing pocket) | Standard 40×20 | The arm side is `shoulder_pitch_hornhub` plus a hex socket in the pitch link. |
 | Shoulder roll | Pitch link | **Standard 40×20, 35 kg·cm** (DS3235) | Yoke: horn plate in the front ear, **6803** on the back. |
-| Shoulder yaw | Top of the upper arm (yaw link) | **Micro 23×12, HV coreless, e.g. SERVOMY SDS1901** | **6805** in the cartridge's top ring around the horn plate. The horn plate keys up into a hex socket in the bottom of the roll link. |
+| Shoulder yaw | Top of the upper arm (yaw link) | **Micro 23×12, TowerPro MG92B** (holder sized for it) | **6803** in the cartridge's top ring around the horn plate's journal. The horn plate keys up into a hex socket in the bottom of the roll link. |
 | Elbow | Upper-arm (yaw-link) lobe | Standard 40×20 (DS3218 / DS3235) | Horn screws straight into a horn-shaped pocket in the elbow disc. |
 | Wrist roll | Forearm end | Micro 23×12 (MG90S / MG92B) | Front **6805** bearing around the horn plate. |
 | Wrist pitch | Wrist-pitch link, lobe 1 | Micro 23×12 | Yoke: horn plate in the front ear, **6803** on the back. |
@@ -39,7 +41,15 @@ The slots take a normal 23×12 micro servo ear (MG90S, MG92B, SG90): up to 33 mm
 
 **Wrist pitch and wrist roll: ears closer to the case top.** Some micro servos have their ears nearer the top of the case. In these two holders the ears then landed on the screw blocks before the servo was home, so the servo stood proud and the cap wouldn't close. The blocks are now 3.2 mm thinner on the side the ears bear on, so the ears can sit anywhere from 4.3 mm down to 1.0 mm below the case top. The case top still seats on the same face, so the spline, horn plate and cap haven't moved. On the wrist pitch holder the block undersides went from z 19.4 to 22.6 and the pilot in the long block was deepened; on the wrist roll holder the block faces went from z 7.8 to 11.0. The links already had ear relief over that range, so they don't change. Use **M2×5** self-tappers for the ears on these two holders (3 mm of block left to bite into). If your ears end up short of the blocks, tighten the screws only until they're snug, or pack the gap with a washer, so the ears aren't bent.
 
-![Wrist ear blocks trimmed](../../Assets/wrist_ear_blocks_trimmed.png) Check yours on `fit_tests/micro_servo_ear_test.stl` first. The standard servos keep their ears too (the DS32xx ears are aluminium).
+![Wrist ear blocks trimmed](../../Assets/wrist_ear_blocks_trimmed.png)
+
+**Wrist pitch and wrist roll: room for a taller servo body.** If the servo case is also a little taller (top to bottom) than an MG90S, its bottom stands out past where the holder ends:
+- **Wrist pitch:** the case top still seats on the front ring, so the bottom comes out of the back of the holder onto the cap. The cap now has a recess the shape of the servo (+0.2 mm), 2.0 mm deep, down to the top of the 6803 bearing; this removes the lip and the bridge over the cable tunnel under the servo's far end. The bearing seat is untouched. The bottom of the case can now come up to 2.4 mm further out than an MG90S and still clear the bearing and idler pin by 0.5 mm.
+- **Wrist roll:** the holder's floor is cut out under the servo (servo shape + 0.1 mm), so the case sinks in until it rests on the forearm, 2.7 mm deeper than before, and its top no longer stands proud at the front. The lead hole at the shaft end is 2.6 mm taller (11 × 8.6 mm) to match.
+
+![Room for a taller wrist servo](../../Assets/wrist_servo_recess.png)
+
+Check your servo on `fit_tests/micro_servo_ear_test.stl` first. The standard servos keep their ears too (the DS32xx ears are aluminium).
 
 Two flange screws sat right where an ear has to pass, so they changed (same holes in the cap and the cartridge flange):
 - **Wrist pitch and wrist yaw:** the screw at the corner next to the long end of the servo is now an **M2×12 self-tapping** screw into a 1.6 mm pilot hole in the link (no insert). It goes through the old M3 clearance holes.
@@ -47,13 +57,21 @@ Two flange screws sat right where an ear has to pass, so they changed (same hole
 
 ![Micro servo ear slots](../../Assets/micro_servo_ear_slots.png)
 
-**Shoulder yaw: ears screwed to the holder, lead out of the spline end.** The yaw holder has a block at each end, just above the ears, filling the ear reliefs in the upper arm. Each block has a 1.6 mm pilot over the ear's mounting hole (27.8 mm apart) for an M2×8 self-tapping screw, put in from the open end before the holder goes into the arm. The case top still seats on the same face, and the blocks sit 0.1 mm above the ears, so the screws just pull the ears up snug. The block at the spline end stops 2.4 mm above the horn plate so it clears the horn screws as the joint turns.
+**Shoulder yaw: ears screwed to the holder, lead out of the spline end.** The yaw holder has a block at each end, just above the ears, filling the ear reliefs in the upper arm. Each block has a 1.6 mm pilot over the ear's mounting hole (27.8 mm apart) for an M2 self-tapping screw (M2×5 since the MG92B rebuild below), put in from the open end before the holder goes into the arm. The blocks sit just above the ears, so the screws pull the ears up snug.
 
 The servo lead comes out of the spline end of the case, low down. The holder is open at both ends below the ear blocks, and the upper arm has an opening at the spline end that goes straight out through its side (12 mm wide and 7.2 mm tall, big enough for the plug). It used to be at the other end; that opening is filled back in flush with the outside of the arm. Nothing on the roll link comes within 14 mm of the new opening over the full ±150° of yaw. The floor groove under the servo isn't used any more.
 
 ![Shoulder yaw lead opening moved to the spline end](../../Assets/shoulder_yaw_cable_exit.png)
 
 ![Shoulder yaw ear screws and cable exit](../../Assets/shoulder_yaw_ear_screws.png)
+
+**Shoulder yaw rebuilt for a 6803 and an MG92B (holder and horn plate only).** With a TowerPro MG92B the old holder didn't work: the MG92B is about 2.6 mm taller than an MG90S, its ears sit about 1.7 mm nearer the shaft and span 35 mm, so the servo couldn't seat, its bottom reached the arm's pocket floor and the upper arm ended up hanging below the roll link. The upper arm and the roll link are unchanged; only these changed:
+- **Holder:** the 6805 seat is filled and replaced by a **6803-2RS** seat (Ø26.1 × 5, flush with the top of the arm) on a ledge with a Ø21.2 hole. Two Ø6.2 holes go down through the ring to the M3×30 counterbores, so those screws still go in from the top (before the bearing). For the MG92B the case-top seat is 1.8 mm higher, the ear blocks are cut back on the ear side (undersides from z 18.2 to 14.6) with the ear slots carried up to match, and the shorter M2 pilot is deepened; use **M2×5** for the ears.
+- **Horn plate, now two parts.** Part A (`hornplate`) is the same hex key in the same roll-link socket, with the same M3 inserts and M3×16 screws, plus a Ø17 journal that the 6803's inner ring presses onto (the two old radial nut slots in the key are filled). Part B (`horn_cup`) is a Ø20.4 × 2.2 mm ring under the bearing with the micro horn's outline cut through it (same horn pocket as before, arms trimmed to 9 mm from the centre and turned so the screws miss them). Its top face carries the bearing's inner ring, so the arm hangs off the 6803, not the servo, and the horn only has to pass torque; that's why the shoulder yaw no longer has a horn clamp. Parts A and B are screwed together with **2 × M2×12** from the key end face (counterbored).
+- The horn face is now 1.8 mm nearer the shoulder, so a 25.3 mm MG92B clears the arm's pocket floor by about 0.3 mm. Checked against the assembled parts: holder, both horn-plate parts, bearing, roll link and an MG92B body don't touch, except the MG92B's ear tips: at 35 mm across they reach 0.7 mm into the arm at the shaft end and 0.2 mm at the other end. **Trim about 1 mm off each ear tip** (the upper arm isn't changed).
+
+![Shoulder yaw rebuilt for a 6803 and an MG92B](../../Assets/shoulder_yaw_6803.png)
+
 
 **Shoulder roll: ear screws and cable.** The standard servo's 4 ear holes (49.5 × 10 mm) each get a screw from underneath, through the ear and up into the step the ears sit against:
 - the two at the spline end go into **M3 heat-set inserts** in the holder (M3×8);
@@ -80,17 +98,21 @@ Every joint uses the plastic **4-arm cross horn** that comes in the servo's bag.
 | Pocket | Hub | Arm width (root → tip) | Depth | Where |
 |---|---|---|---|---|
 | Standard | Ø18.0 | 10.6 → 8.4 mm | 3.0 mm (elbow disc: 5.2) | shoulder roll plate, shoulder pitch hub, elbow disc |
-| Micro | Ø8.0 | 6.0 → 4.6 mm | 2.2 mm | shoulder yaw, wrist roll, wrist pitch, wrist yaw plates |
+| Micro | Ø8.0 | 6.0 → 4.6 mm | 2.2 mm (wrist pitch and wrist roll: 4.2) | shoulder yaw, wrist roll, wrist pitch, wrist yaw plates |
 
 - The pocket has a **round hub**, because real horns have a round hub that is wider than the arms.
 - On the horn plates and the shoulder pitch hub, the **arm slots run out through the rim**. Horn arms of any length drop in, so cross horns with two long and two short arms fit too.
 - The elbow disc's face is visible, so its arms stop at a radius of 21 mm. Snip anything longer.
 - On the wrist pitch and wrist yaw plates, the horn sits inside the cartridge's front ring. **Snip arm tips longer than 12.5 mm from the centre.**
+- **Wrist pitch and wrist roll: horn pocket 2 mm deeper.** The MG92B's spline stands about 2 mm further out of the case than an MG90S's, so with the horn pushed fully on, these two plates stood about 2 mm proud. The horn pocket (same hub and arm outline) now goes 2 mm further into the plate, so the horn sits deeper and the plate stays where it was. The outside of the plate, the islands between the arms with the M3 inserts under them (1.4 mm of wall to the pocket), the centre hole and the wrist roll plate's shoulder on the 6805 are unchanged. That leaves 3.3 mm under the horn on the wrist pitch plate (use **M2×4** horn screws there, or glue, so the tips don't come out of the face the yoke ear sits on) and 4.8 mm on the wrist roll plate. On the wrist roll plate the extra depth stops 11 mm from the centre so the bearing journal stays whole: **trim the wrist roll horn arms to 11 mm from the centre.**
 - Fix each horn with 4 × M2×6 self-tapping screws through its arm holes into the plate, or glue it in.
+- **Print `fit_tests/horn_pocket_test_std.stl` and `horn_pocket_test_micro.stl` first.** If a horn is tight or very loose, change `HORN` in `tools/arm_fixes/jobs.py` and re-run it (see below).
+
+![Wrist pitch and wrist roll horn pockets 2 mm deeper](../../Assets/wrist_horn_pocket_deeper.png)
 
 ### Horn clamps (part B) on the load-bearing joints
 
-Where the arm's weight hangs off the horn, a glued horn isn't enough, so three connections get a screw-on clamp ring: the **shoulder pitch hub** (torso → arm), the **shoulder yaw plate** (the upper arm hangs from it) and the **elbow disc** (forearm). The shoulder roll plate is held by the roll yoke and the wrists sit in brackets, so they stay as they are.
+Where the arm's weight hangs off the horn, a glued horn isn't enough, so two connections get a screw-on clamp ring: the **shoulder pitch hub** (torso → arm) and the **elbow disc** (forearm). The shoulder roll plate is held by the roll yoke, the wrists sit in brackets, and the shoulder yaw now hangs off its 6803 through the horn cup (see the shoulder yaw rebuild above), so they don't need one.
 
 - **Part A** is the existing part, unchanged apart from **4 holes for M2 heat-set inserts** (Ø3.2, 4.6 deep), between the horn arms. The pocket and its hub are exactly as before. The elbow disc also gets a shallow round recess (Ø42.8, 2.16 mm) over its pocket, which only removes the empty top of the pocket above the horn arms and the face between them; the horn arms are still boxed in for their full 3 mm.
 - **Part B** (`*_horn_clamp.stl`) is a flat ring that screws down over the horn arms with 4 × **M2×6 countersunk** screws into the inserts, so the horn is trapped between A and B. Glue the horn into part A as before as well. The horn's boss and the servo spline go through the hole in the middle, and the servo's centre screw goes in through the middle as before.
@@ -98,13 +120,11 @@ Where the arm's weight hangs off the horn, a glued horn isn't enough, so three c
 | Joint | Part B | Thickness | Hole in the middle | Room left |
 |---|---|---|---|---|
 | Shoulder pitch | `shoulder_pitch/*_shoulder_pitch_horn_clamp.stl`, Ø39.8 | 2.0 mm | Ø18.4 | 6 mm to the torso shoulder block |
-| Shoulder yaw | `shoulder_yaw/*_shoulder_yaw_horn_clamp.stl`, Ø27.2 | 1.6 mm | Ø12.4 (clears the micro servo's gear boss) | 0.8 mm to the ear block above it |
 | Elbow | `elbow/*_elbow_horn_clamp.stl`, Ø42.4 | 2.16 mm | Ø18.4 | sits flush in the disc face, same gap to the holder as before |
 
-The countersunk heads finish flush, so nothing sticks out on the shoulder yaw plate as the ear block passes over it. Print part B flat, countersinks up.
+The countersunk heads finish flush. Print part B flat, countersinks up.
 
-![Horn clamps on the shoulder pitch hub, shoulder yaw plate and elbow disc](../../Assets/arm_horn_clamps.png)
-- **Print `fit_tests/horn_pocket_test_std.stl` and `horn_pocket_test_micro.stl` first.** If a horn is tight or very loose, change `HORN` in `tools/arm_fixes/jobs.py` and re-run it (see below).
+![Horn clamps on the shoulder pitch hub and elbow disc (the shoulder yaw clamp in the middle row is no longer used)](../../Assets/arm_horn_clamps.png)
 
 ## Cables
 
@@ -120,8 +140,8 @@ The cable routing below assumes a servo's lead comes out of the **spline end** o
 | Shoulder roll | The lead leaves the far end of the servo and goes straight out through an 11 × 6 mm hole in the end of the shoulder pitch link. (The older route, round the 6803 bearing and along the cap groove, is still there.) |
 | Wrist pitch, wrist yaw | The lead goes into a short tunnel in the spline-end wall, which has a 0.6 mm floor over the bearing bore. It runs round the 6803 in a 4.2 × 3 mm channel, then along a 1.6 mm groove in the cap to the exit slot. |
 | Shoulder yaw | The lead leaves the spline end of the servo, low down. The holder is open at that end, and a 12 × 7.2 mm opening in the upper arm at the same end goes straight out through its side, big enough to pass a standard 3-pin servo plug, so the plug doesn't have to be cut off. (The old opening at the other end is filled in.) |
-| Elbow | The lead leaves the spline end of the servo, the end facing away from the shoulder, low down next to the bottom cover. An 11 × 6 mm hole (rounded corners) goes from that end of the servo pocket straight out along the servo, through the holder's end wall and the upper-arm lobe (about 21 mm), so the lead and its 3-pin plug push straight out. The forearm stays at least 14 mm clear of where it comes out over the whole elbow range. (The older floor groove towards the shoulder is still there but isn't needed.) |
-| Wrist roll | An 11 × 6 mm hole (rounded corners) goes from the shaft end of the servo pocket, low down next to the servo's bottom cover, straight out along the servo through the holder's end wall and the forearm (about 29 mm). It comes out on the side of the forearm's wrist end opposite the old 6 mm channel, so the plug pushes straight out. The wrist roll link never comes near it, and the upper arm stays more than 14 mm clear of it over the whole elbow range, fully folded included. (The older floor groove and 6 mm channel are still there but aren't needed.) |
+| Elbow | The lead leaves the spline end of the servo, the end facing away from the shoulder, low down next to the bottom cover. An 11 × 6 mm hole (rounded corners) goes from that end of the servo pocket straight out along the servo, through the holder's end wall and the upper-arm lobe (about 21 mm), so the lead and its 3-pin plug push straight out. The forearm stays at least 14 mm clear of where it comes out over the whole elbow range. A 9 mm wide slot runs down the pocket's end wall from the open top to that hole, 4.4 mm deep (through the holder's 1.6 mm wall and 2.5 mm into the lobe), so the lead and its grommet slide down it as the servo goes in instead of catching on the wall. (The older floor groove towards the shoulder is still there but isn't needed.) |
+| Wrist roll | An 11 × 8.6 mm hole (rounded corners) goes from the shaft end of the servo pocket, low down next to the servo's bottom cover, straight out along the servo through the holder's end wall and the forearm (about 29 mm). It comes out on the side of the forearm's wrist end opposite the old 6 mm channel, so the plug pushes straight out. The wrist roll link never comes near it, and the upper arm stays more than 14 mm clear of it over the whole elbow range, fully folded included. (The older floor groove and 6 mm channel are still there but aren't needed.) |
 
 On the yoke joints, the bottom of the servo sits right over the idler bearing's bore, which turns with the yoke. The channel goes round the bearing so the wire never lies on anything that moves.
 
@@ -156,23 +176,25 @@ It needs supports in either orientation.
 |---|---|---|
 | Standard 40×20 servo | 2 (+1 in torso) | Shoulder roll, elbow |
 | Micro 23×12 servo | 4 | Shoulder yaw, wrist roll, pitch, yaw |
-| 6803-2RS (17×26×5) | 3 | Roll, wrist-pitch and wrist-yaw idlers |
-| 6805-2RS (25×37×7) | 2 | Shoulder yaw, wrist roll |
+| 6803-2RS (17×26×5) | 4 | Roll, wrist-pitch and wrist-yaw idlers, shoulder yaw |
+| 6805-2RS (25×37×7) | 1 | Wrist roll |
 | M3 heat-set inserts (hole Ø4.0) | 41 | incl. 2 in the shoulder-yaw horn plate key and 2 in the upper-arm pocket floor |
 | M3×10 socket head | 12 | Cartridge flanges (roll 4, wrist roll 2, wrist pitch 2, wrist yaw 2), shoulder-roll servo ears at the far end (2, tapped into the pitch link) |
 | M3×12 socket head | 1 | Wrist-roll flange, the screw next to the long end of the servo: tapped straight into the forearm |
 | M2×12 self-tapping | 2 | Wrist pitch and wrist yaw flanges, the screw next to the long end of the servo |
-| M2×8 self-tapping | 4 | Micro servo ears → shoulder yaw and wrist yaw holders, 2 per servo (the screws in the servo's bag are fine if they are no longer than 8 mm) |
-| M2×5 self-tapping | 4 | Micro servo ears → wrist pitch and wrist roll holders, 2 per servo (the blocks are thinner there) |
+| M2×8 self-tapping | 2 | Micro servo ears → wrist yaw holder (the screws in the servo's bag are fine if they are no longer than 8 mm) |
+| M2×5 self-tapping | 6 | Micro servo ears → shoulder yaw, wrist pitch and wrist roll holders, 2 per servo (the blocks are thinner there) |
+| M2×12 socket or pan head | 2 | Shoulder yaw horn plate (part A) → horn cup (part B), from the key end face |
 | M3×10 countersunk | 4 | Elbow retaining ring |
 | M3×8 socket head | 8 | Roll ear → horn plate (4), shoulder-pitch hub (2), shoulder-roll servo ears at the spline end (2) |
 | M3×8 countersunk | 3 | Shoulder-roll idler pin flange |
 | M3×6 socket head | 12 | Wrist ears → horn plates (8), wrist-roll base → plate (4) |
 | M3×30 socket head | 2 | Shoulder-yaw cartridge → upper arm, from the top, through the cartridge lugs |
 | M3×16 socket head | 2 | Roll link → shoulder-yaw horn plate, from the yoke floor, down the deep counterbores |
-| M2×6 self-tapping | ~28 | Horn arms into the horn pockets (4 per horn) |
-| M2 heat-set inserts (M2×3, hole Ø3.2) | 12 | Horn clamps: shoulder pitch hub, shoulder yaw plate, elbow disc (4 each) |
-| M2×6 countersunk | 12 | Horn clamps → inserts (4 per clamp) |
+| M2×6 self-tapping | ~24 | Horn arms into the horn pockets (4 per horn) |
+| M2×4 self-tapping | 4 | Horn arms into the wrist pitch horn plate (only 3.3 mm under the horn) |
+| M2 heat-set inserts (M2×3, hole Ø3.2) | 8 | Horn clamps: shoulder pitch hub, elbow disc (4 each) |
+| M2×6 countersunk | 8 | Horn clamps → inserts (4 per clamp) |
 
 ## Printing
 
@@ -197,26 +219,26 @@ It needs supports in either orientation.
 
 **Shoulder yaw: servo dropped into the upper arm, everything screwed from the top**
 
-Parts in `actuators/shoulder_yaw/`: `cartridge`, `hornplate`, and the upper arm itself (`shoulder_yaw_link`, a print-oriented copy of `links/*_shoulder_yaw_link.stl`). There is no back cap any more: the floor of the upper-arm pocket does that job.
+Parts in `actuators/shoulder_yaw/`: `cartridge`, `hornplate` (part A: key + journal), `horn_cup` (part B), and the upper arm itself (`shoulder_yaw_link`, a print-oriented copy of `links/*_shoulder_yaw_link.stl`). There is no back cap any more: the floor of the upper-arm pocket does that job.
 
 1. Press 2 M3 inserts into the pocket floor in the top of the upper arm, and 2 into the end face of the horn plate's hex key.
-2. Put the servo in the cartridge, spline towards the big ring, sliding its ears up the slots at each end until the case top seats. Screw both ears to the blocks with M2×8 self-tapping screws, from the open end. Leave the lead hanging out of the spline end.
+2. Trim about 1 mm off each MG92B ear tip. Put the servo in the cartridge, spline towards the ring, sliding its ears up the slots at each end until the case top seats. Screw both ears to the blocks with M2×5 self-tapping screws, from the open end. Leave the lead hanging out of the spline end.
 3. Lower the cartridge into the top of the upper arm, ring up, flush with the top face. The ear blocks go down the reliefs at each end of the pocket. Push the plug out through the opening in the side of the arm at the spline end.
-4. From the top, fit 2× M3×30 down through the counterbored holes in the cartridge lugs (they sit just under the bearing seat) into the floor inserts.
-5. Press the 6805 into the cartridge's top ring. Press 4 M2 inserts into the horn plate's face, glue the cross horn into the plate and screw the horn clamp on over it (4 × M2×6 countersunk). Push the plate through the bearing onto the spline and fit the centre screw through the key.
+4. From the top, fit 2× M3×30 down through the two holes in the ring into the counterbored holes in the cartridge lugs and the floor inserts. Do this before the bearing goes in: the bearing covers part of those holes.
+5. Build the horn plate: press the 6803 onto part A's journal from the journal end, glue the cross horn (arms trimmed to 9 mm from the centre) into part B's cut-out, then screw part B to part A with 2 × M2×12 from the key end face. Drop the whole thing into the cartridge ring, horn onto the spline, and press the 6803 into its seat. Fit the servo's centre screw through the key.
 6. Offer the upper arm up to the roll link: the hex key goes into the socket in the bottom of the roll link.
 7. From inside the yoke, drop 2× M3×16 down the counterbores in the yoke floor and screw them into the key's inserts with a long 2.5 mm hex key.
 
-The arm hangs from the roll link through the horn plate and the 6805. The servo takes only the yaw torque. Checked on the assembled parts at yaw 0, ±60 and ±150: nothing touches. The cartridge lifts straight out of the upper arm and the key pulls straight out of the socket.
+The arm hangs from the roll link through the horn plate and the 6803. The servo takes only the yaw torque. The cartridge lifts straight out of the upper arm once the bearing assembly is out, and the key pulls straight out of the socket.
 
 **Wrist roll, loaded from the front with a bearing cap**
 1. Put the cartridge in the forearm end. Feed the servo's plug into the hole at the shaft end of the pocket and out through the side of the forearm, then push the servo in, bottom first, with its ears in the slots at each end. Screw both ears to the blocks under them from the front (M2×5).
-2. Put the 6805 in the cap, then fit the horn plate and centre screw.
+2. Put the 6805 in the cap. Trim the horn arms to 11 mm from the centre and fix the horn in the horn plate's pocket, then fit the horn plate and centre screw.
 3. Screw cap + flange down. The screw next to the long end of the servo goes straight into the forearm (no insert): use an M3×12.
 4. From inside the wrist-roll cup, fit 4× M3×6 through the base into the plate.
 
 **Elbow, horn direct**
-1. Put the cartridge in the lobe. Feed the servo's plug into the hole at the spline end of the pocket (the end away from the shoulder) and out through the side of the lobe, then put in the servo, bottom first, then the countersunk retaining ring.
+1. Put the cartridge in the lobe. Feed the servo's plug into the hole at the spline end of the pocket (the end away from the shoulder) and out through the side of the lobe, then put in the servo, bottom first, with its lead in the slot down the end wall, pulling the slack out through the hole as it goes, then the countersunk retaining ring.
 2. Press 4 M2 inserts into the recess round the pocket on the inside of the elbow disc. Glue the horn into the pocket, then screw the horn clamp into the recess over it (4 × M2×6 countersunk), flush with the disc face.
 3. Push the forearm onto the spline. Fit the centre screw through the small hole in the disc's outer face.
 
@@ -227,7 +249,7 @@ The arm hangs from the roll link through the horn plate and the 6805. The servo 
 ## Things to check before the full print
 
 - **Shoulder-yaw pocket floor.** The upper-arm pocket floor is about 2 mm thick over the elbow cavity (1.75 mm under the wire groove). It only carries the servo, but print the upper arm with solid floors (at least 6 top layers).
-- **Shoulder-yaw bearing.** As in the original design, the 6805 is held in the cartridge ring by its press fit. If yours is loose, a drop of retaining compound or CA on the outer ring.
+- **Shoulder-yaw bearing.** As in the original design, the bearing (now a 6803) is held in the cartridge ring by its press fit, and its inner ring by its press fit on the Ø17 journal. If either is loose, a drop of retaining compound or CA.
 
 - **Shoulder pitch hub.** The hub assumes the torso servo's horn sits about 2 mm inboard of the pitch link face (y ≈ −2 in the G1 frame). That is a best reading of the shoulder-block pocket, so check it against your torso.
 - **Elbow and shoulder pitch have no extra support bearing.** They are single-sided (cantilever) joints. The servo's own ball bearings carry the side load, which is small.
@@ -276,14 +298,14 @@ python servo_mounts.py check   # micro servo with ears + knob at home and slidin
 
 The sizes are at the top of `servo_mounts.py` (`ROLL`, `KNOB`, `MICRO_EAR`). Copy the results from `out_mounts/` over `STL/arms/`.
 
-Then `horn_clamps.py`, on top of that (run it on the release before this change, git commit `7aa2f41`): the M2 insert holes in the shoulder pitch hub, the shoulder yaw plate and the elbow disc, the recess in the elbow disc, and the three part-B clamps.
+Then `horn_clamps.py`, on top of that (run it on the release before this change, git commit `7aa2f41`): the M2 insert holes in the shoulder pitch hub and the elbow disc, the recess in the elbow disc, and the two part-B clamps (the shoulder yaw clamp it used to make is gone; see `yaw_6803.py`).
 
 ```
 git -C ../.. worktree add /tmp/openg1_7aa2f41 7aa2f41
 python horn_clamps.py /tmp/openg1_7aa2f41/STL/arms out_clamps
 ```
 
-It needs numpy, trimesh and manifold3d. Clamp sizes, insert holes and screw radii are at the top of `horn_clamps.py` (`HUB`, `YAW`, `ELB`, `INSERT`). Copy the STLs from `out_clamps/` over `STL/arms/`. The clamps are already in `arm_assembly.scad` (yellow).
+It needs numpy, trimesh and manifold3d. Clamp sizes, insert holes and screw radii are at the top of `horn_clamps.py` (`HUB`, `ELB`, `INSERT`). Copy the STLs from `out_clamps/` over `STL/arms/`. The clamps are already in `arm_assembly.scad` (yellow).
 
 Then `ear_reach.py` (on the release before it, git commit `7aa2f41`; it only touches the wrist pitch and wrist roll holders): the screw blocks trimmed 3.2 mm on the ear side so servos with their ears nearer the case top go fully home.
 
@@ -319,3 +341,36 @@ python roll_screws.py ../../STL/arms out_roll_screws
 ```
 
 The seat height and screw length are at the top (`SEAT_Z`, `SCREW`). Copy the results from `out_roll_screws/` over `STL/arms/`.
+
+Then `servo_recess.py` (on the current `STL/arms`): room for a taller micro servo body: a servo-shaped recess in the wrist pitch cap down to the bearing, the wrist roll holder's floor cut out under the servo, and the wrist roll lead hole made taller.
+
+```
+python servo_recess.py ../../STL/arms out_servo_recess
+```
+
+Sizes are at the top (`PITCH`, `ROLL`). Copy the results from `out_servo_recess/` over `STL/arms/`.
+
+Then `yaw_6803.py` (holder from the current `STL/arms`, horn plate from the release before the horn clamps, git commit `7aa2f41`): the shoulder yaw holder and horn plate rebuilt round a 6803-2RS and a TowerPro MG92B, upper arm and roll link untouched. It also drops the shoulder yaw horn clamp (delete `*_shoulder_yaw_horn_clamp.stl` if you have it).
+
+```
+python yaw_6803.py ../../STL/arms /tmp/openg1_7aa2f41/STL/arms out_yaw_6803
+```
+
+Bearing, journal, horn cup, screw and MG92B ear-block sizes are at the top of `yaw_6803.py`. Copy the results from `out_yaw_6803/` over `STL/arms/`.
+
+Then `elbow_lead_channel.py` (on the current `STL/arms`): the 9 × 4.4 mm slot down the elbow pocket's end wall, from the open top to the lead hole, cut in the holder and the upper-arm lobe.
+
+```
+python elbow_lead_channel.py ../../STL/arms out_lead_channel
+python elbow_lead_channel.py check ../../STL/arms   # servo and a 3.8 mm grommet sliding in; plastic left round the slot
+```
+
+The slot size is `SLOT` at the top. Copy the results from `out_lead_channel/` over `STL/arms/`.
+
+Then `wrist_horn_depth.py` (on the current `STL/arms`, once only): the wrist pitch and wrist roll horn pockets taken 2 mm deeper for the MG92B's taller spline.
+
+```
+python wrist_horn_depth.py ../../STL/arms out_wrist_horn
+```
+
+`DEEPEN` and the wrist roll limit (`r_clip` in `JOINTS`) are at the top. Copy the results from `out_wrist_horn/` over `STL/arms/`.
