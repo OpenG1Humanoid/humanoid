@@ -50,6 +50,27 @@ route is 2 mm clear of the aluminium. The insert walls are 1.6–2.6 mm, with a 
 Screw holes, countersinks, insert bosses, the neck hole, shoulder servo pockets, bar pads and tray
 holes are all in the same places as before. **Extra hardware:** 8 × M3 heat-set inserts and 8 × M3×8 socket heads (4 of each per shoulder) for the shoulder pitch servo ears.
 
+### Shoulder blocks: screwdriver access to the frame bolts
+
+![shoulder block bolt access](../../Assets/shoulder_block_bolt_access.png)
+
+Each shoulder block is held to the 2020 top rails by 4 vertical **M5** bolts through its 8 mm base flange.
+Their heads sat inside the block, under the domed skin, so you couldn't get a key on them. The blocks now
+have the same thing as the top panel: over every flange bolt there is a **Ø9.6 shaft** straight up through
+the dome, lined with a 2 mm tube from the bolt seat to the skin. An M5 socket head drops down the tube onto
+its hole (it can't fall into the block), and a long 4 mm hex key reaches it from the top (about 57 mm down).
+
+- The tubes stop just under the outer skin, so the outside shape is unchanged apart from the 4 holes.
+- Every shaft is clear from the top all the way down to the bolt seat.
+- The shaft at the back, next to the hatch (x −39, |y| 75), passes the servo pocket wall and the hatch screw
+  boss; both are joined to its tube wall, and the hatch screw's pilot hole is untouched.
+- Nothing else on the blocks changed. No clash with any other torso part; still one watertight shell.
+- In the print orientation (lying on the inner face) the shafts print as horizontal Ø9.6 holes; they
+  bridge fine, or let the supports you already use for the servo pocket roof reach in.
+
+Fitting: put the shoulder block on the rails, drop the 4 M5 bolts down the shafts and tighten them with a
+long hex key. Then fit the servo and hatch as before.
+
 ## Checks (all parts)
 
 | check | result |
@@ -84,3 +105,12 @@ panels. The front and back panels are ~214 × 217 mm, so they need most of a 220
 ## Re-generating
 
 The generator lives in `tools/torso_smooth/` (see its README).
+
+The shoulder-block bolt shafts were added afterwards by `tools/torso_fixes/shoulder_bolt_access.py`, on top of the generated blocks:
+
+```
+cd tools/torso_fixes
+python shoulder_bolt_access.py ../../STL/torso_frame out_bolt_access   # writes both blocks and their print/ copies
+```
+
+Run it once only. `BORE_D` and `WALL` are at the top. Copy the results over `STL/torso_frame/`.
