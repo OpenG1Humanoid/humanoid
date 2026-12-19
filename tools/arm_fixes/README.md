@@ -24,6 +24,7 @@ Away from the edits, the surface moves by less than about 0.15 mm.
 - `yaw_6803.py <STL/arms> <7aa2f41 STL/arms>`: shoulder yaw holder and horn plate rebuilt round a 6803-2RS and an MG92B (horn plate in two parts: key + Ø17 journal, and a horn cup under the bearing); upper arm and roll link untouched.
 - `elbow_lead_channel.py <STL/arms>`: a 9 × 4.4 mm slot down the elbow pocket's end wall (holder and upper-arm lobe) so the servo lead and grommet slide down to the lead hole.
 - `wrist_horn_depth.py <STL/arms>`: wrist pitch and wrist roll horn pockets 2 mm deeper for the MG92B's taller spline; the plates' outsides are unchanged (run once).
+- `elbow_horn_hub.py <STL/arms>`: elbow clamp replaced by a horn hub (horn arm grooves on top, open Ø18.4 middle for the horn's gear, M3 inserts in the back) that the elbow disc screws onto from outside; horn 2.16 mm nearer the servo (run once).
 - `check3.py <side>` / `asm3.py`: the new parts assembled; overlaps at several yaw angles, insertion paths, elbow parts.
 - `joints.py`, `asm.py`: read `arm_assembly.scad` to get each servo cartridge's spline axis and its cap/link transforms.
 

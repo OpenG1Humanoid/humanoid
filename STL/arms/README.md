@@ -26,7 +26,7 @@ fit_tests/         print these first (horn pockets, micro-servo ear slots)
 | Shoulder pitch | Torso shoulder block (your existing pocket) | Standard 40×20 | The arm side is `shoulder_pitch_hornhub` plus a hex socket in the pitch link. |
 | Shoulder roll | Pitch link | **Standard 40×20, 35 kg·cm** (DS3235) | Yoke: horn plate in the front ear, **6803** on the back. |
 | Shoulder yaw | Top of the upper arm (yaw link) | **Micro 23×12, TowerPro MG92B** (holder sized for it) | **6803** in the cartridge's top ring around the horn plate's journal. The horn plate keys up into a hex socket in the bottom of the roll link. |
-| Elbow | Upper-arm (yaw-link) lobe | Standard 40×20 (DS3218 / DS3235) | Horn screws straight into a horn-shaped pocket in the elbow disc. |
+| Elbow | Upper-arm (yaw-link) lobe | Standard 40×20 (DS3218 / DS3235) | Horn glued into the horn hub, which the elbow disc screws onto. |
 | Wrist roll | Forearm end | Micro 23×12 (MG90S / MG92B) | Front **6805** bearing around the horn plate. |
 | Wrist pitch | Wrist-pitch link, lobe 1 | Micro 23×12 | Yoke: horn plate in the front ear, **6803** on the back. |
 | Wrist yaw | Wrist-pitch link, lobe 2 | Micro 23×12 | Yoke: horn plate in the front ear, **6803** on the back. |
@@ -97,12 +97,12 @@ Every joint uses the plastic **4-arm cross horn** that comes in the servo's bag.
 
 | Pocket | Hub | Arm width (root → tip) | Depth | Where |
 |---|---|---|---|---|
-| Standard | Ø18.0 | 10.6 → 8.4 mm | 3.0 mm (elbow disc: 5.2) | shoulder roll plate, shoulder pitch hub, elbow disc |
+| Standard | Ø18.0 | 10.6 → 8.4 mm | 3.0 mm (elbow: grooves in the horn hub) | shoulder roll plate, shoulder pitch hub, elbow disc |
 | Micro | Ø8.0 | 6.0 → 4.6 mm | 2.2 mm (wrist pitch and wrist roll: 4.2) | shoulder yaw, wrist roll, wrist pitch, wrist yaw plates |
 
 - The pocket has a **round hub**, because real horns have a round hub that is wider than the arms.
 - On the horn plates and the shoulder pitch hub, the **arm slots run out through the rim**. Horn arms of any length drop in, so cross horns with two long and two short arms fit too.
-- The elbow disc's face is visible, so its arms stop at a radius of 21 mm. Snip anything longer.
+- On the elbow, the horn sits in the grooves of the horn hub, which stop at a radius of 19.8 mm. Snip anything longer.
 - On the wrist pitch and wrist yaw plates, the horn sits inside the cartridge's front ring. **Snip arm tips longer than 12.5 mm from the centre.**
 - **Wrist pitch and wrist roll: horn pocket 2 mm deeper.** The MG92B's spline stands about 2 mm further out of the case than an MG90S's, so with the horn pushed fully on, these two plates stood about 2 mm proud. The horn pocket (same hub and arm outline) now goes 2 mm further into the plate, so the horn sits deeper and the plate stays where it was. The outside of the plate, the islands between the arms with the M3 inserts under them (1.4 mm of wall to the pocket), the centre hole and the wrist roll plate's shoulder on the 6805 are unchanged. That leaves 3.3 mm under the horn on the wrist pitch plate (use **M2×4** horn screws there, or glue, so the tips don't come out of the face the yoke ear sits on) and 4.8 mm on the wrist roll plate. On the wrist roll plate the extra depth stops 11 mm from the centre so the bearing journal stays whole: **trim the wrist roll horn arms to 11 mm from the centre.**
 - Fix each horn with 4 × M2×6 self-tapping screws through its arm holes into the plate, or glue it in.
@@ -112,19 +112,27 @@ Every joint uses the plastic **4-arm cross horn** that comes in the servo's bag.
 
 ### Horn clamps (part B) on the load-bearing joints
 
-Where the arm's weight hangs off the horn, a glued horn isn't enough, so two connections get a screw-on clamp ring: the **shoulder pitch hub** (torso → arm) and the **elbow disc** (forearm). The shoulder roll plate is held by the roll yoke, the wrists sit in brackets, and the shoulder yaw now hangs off its 6803 through the horn cup (see the shoulder yaw rebuild above), so they don't need one.
+Where the arm's weight hangs off the horn, a glued horn isn't enough, so two connections are screwed: the **shoulder pitch hub** (torso → arm) gets a screw-on clamp ring, and the **elbow** (forearm) a horn hub that the elbow disc is screwed to (see below). The shoulder roll plate is held by the roll yoke, the wrists sit in brackets, and the shoulder yaw now hangs off its 6803 through the horn cup (see the shoulder yaw rebuild above), so they don't need one.
 
-- **Part A** is the existing part, unchanged apart from **4 holes for M2 heat-set inserts** (Ø3.2, 4.6 deep), between the horn arms. The pocket and its hub are exactly as before. The elbow disc also gets a shallow round recess (Ø42.8, 2.16 mm) over its pocket, which only removes the empty top of the pocket above the horn arms and the face between them; the horn arms are still boxed in for their full 3 mm.
+- **Part A** is the existing part, unchanged apart from **4 holes for M2 heat-set inserts** (Ø3.2, 4.6 deep), between the horn arms. The pocket and its hub are exactly as before. (The elbow first got a clamp like this too; it is now the horn hub described below.)
 - **Part B** (`*_horn_clamp.stl`) is a flat ring that screws down over the horn arms with 4 × **M2×6 countersunk** screws into the inserts, so the horn is trapped between A and B. Glue the horn into part A as before as well. The horn's boss and the servo spline go through the hole in the middle, and the servo's centre screw goes in through the middle as before.
 
 | Joint | Part B | Thickness | Hole in the middle | Room left |
 |---|---|---|---|---|
 | Shoulder pitch | `shoulder_pitch/*_shoulder_pitch_horn_clamp.stl`, Ø39.8 | 2.0 mm | Ø18.4 | 6 mm to the torso shoulder block |
-| Elbow | `elbow/*_elbow_horn_clamp.stl`, Ø42.4 | 2.16 mm | Ø18.4 | sits flush in the disc face, same gap to the holder as before |
 
 The countersunk heads finish flush. Print part B flat, countersinks up.
 
-![Horn clamps on the shoulder pitch hub and elbow disc (the shoulder yaw clamp in the middle row is no longer used)](../../Assets/arm_horn_clamps.png)
+**Elbow: horn hub.** With a clamp over the horn, the horn's flat face sat 7.7 mm from the servo's case top (retaining ring 2.0, gap 0.5, clamp 2.16, horn arms 3.0), so the spline didn't reach far enough into the horn. Now the elbow has a horn hub instead of a clamp:
+- **Horn hub** (`elbow/*_elbow_horn_hub.stl`): a Ø42.4 × 6.0 mm disc. Its servo-side face has 3 mm grooves the cross horn's arms drop into (same arm outline as the old disc pocket, arms to 19.8 mm), with a 3 mm solid floor behind the arms. The middle is open right through (Ø18.4), so the horn's geared hub passes through the hub and the servo's spline goes straight into the horn from the servo side. 4 **M3 heat-set inserts** (hole Ø4.0, 4.5 deep, short M3×4 inserts) go into its back face, between the horn arms.
+- **Elbow disc:** the old horn pocket and clamp recess are now one round recess (Ø42.8, 6.0 mm deep) that the hub sits in, with a Ø18.8 × 3 mm pocket behind the middle, so the horn's gear can stick up to 6 mm out past its arms. There is at least 4.3 mm of disc behind that pocket. 4 M3 clearance holes go from the outside of the disc into the hub's inserts, counterbored so every screw is an **M3×8** (3.5 mm of disc under each head). There is at least 3.9 mm of disc behind the hub. The centre hole and the outside of the disc are unchanged.
+- The horn's arms now end flush with the hub and the disc face, **2.16 mm nearer the servo** than the old pocket floor (5.5 mm from the case top), with the hub behind them. The retaining ring and holder are unchanged, and the gap from the disc face to the ring is the same as before.
+
+If the horn now goes further onto the spline than you need and the disc touches the retaining ring, put a thin washer over the spline under the horn (about 0.5 mm, hole Ø6.2).
+
+![Elbow horn hub, horn 2.16 mm nearer the servo](../../Assets/elbow_horn_hub.png)
+
+![Horn clamps as first made (the shoulder yaw clamp is no longer used, and the elbow clamp is now the horn hub)](../../Assets/arm_horn_clamps.png)
 
 ## Cables
 
@@ -193,8 +201,10 @@ It needs supports in either orientation.
 | M3×16 socket head | 2 | Roll link → shoulder-yaw horn plate, from the yoke floor, down the deep counterbores |
 | M2×6 self-tapping | ~24 | Horn arms into the horn pockets (4 per horn) |
 | M2×4 self-tapping | 4 | Horn arms into the wrist pitch horn plate (only 3.3 mm under the horn) |
-| M2 heat-set inserts (M2×3, hole Ø3.2) | 8 | Horn clamps: shoulder pitch hub, elbow disc (4 each) |
-| M2×6 countersunk | 8 | Horn clamps → inserts (4 per clamp) |
+| M2 heat-set inserts (M2×3, hole Ø3.2) | 4 | Shoulder pitch hub |
+| M2×6 countersunk | 4 | Shoulder pitch horn clamp → inserts |
+| M3 heat-set inserts, short (M3×4, hole Ø4.0) | 4 | Elbow horn hub, in its back face |
+| M3×8 socket head | 4 | Elbow disc → horn hub, from the outside of the disc |
 
 ## Printing
 
@@ -237,10 +247,11 @@ The arm hangs from the roll link through the horn plate and the 6803. The servo 
 3. Screw cap + flange down. The screw next to the long end of the servo goes straight into the forearm (no insert): use an M3×12.
 4. From inside the wrist-roll cup, fit 4× M3×6 through the base into the plate.
 
-**Elbow, horn direct**
+**Elbow, horn hub**
 1. Put the cartridge in the lobe. Feed the servo's plug into the hole at the spline end of the pocket (the end away from the shoulder) and out through the side of the lobe, then put in the servo, bottom first, with its lead in the slot down the end wall, pulling the slack out through the hole as it goes, then the countersunk retaining ring.
-2. Press 4 M2 inserts into the recess round the pocket on the inside of the elbow disc. Glue the horn into the pocket, then screw the horn clamp into the recess over it (4 × M2×6 countersunk), flush with the disc face.
-3. Push the forearm onto the spline. Fit the centre screw through the small hole in the disc's outer face.
+2. Press 4 M3 inserts into the back of the horn hub. Snip the horn arms to 19.8 mm from the centre and glue the horn's arms into the hub's grooves, with its geared hub going down through the open middle of the hub.
+3. Push the hub and horn onto the spline, then fit the servo's centre screw into the horn through the open middle from the back of the hub.
+4. Fit the forearm over the hub, so the hub sits in the round recess in the elbow disc, and screw it on with 4 × M3×8 from the outside of the disc into the hub's inserts.
 
 **Shoulder pitch**
 1. Press 4 M2 inserts into the hub's face. Glue your horn into `shoulder_pitch_hornhub`, screw the horn clamp on over it (4 × M2×6 countersunk) and fit it to the torso servo with the centre screw through the middle.
@@ -298,7 +309,7 @@ python servo_mounts.py check   # micro servo with ears + knob at home and slidin
 
 The sizes are at the top of `servo_mounts.py` (`ROLL`, `KNOB`, `MICRO_EAR`). Copy the results from `out_mounts/` over `STL/arms/`.
 
-Then `horn_clamps.py`, on top of that (run it on the release before this change, git commit `7aa2f41`): the M2 insert holes in the shoulder pitch hub and the elbow disc, the recess in the elbow disc, and the two part-B clamps (the shoulder yaw clamp it used to make is gone; see `yaw_6803.py`).
+Then `horn_clamps.py`, on top of that (run it on the release before this change, git commit `7aa2f41`): the M2 insert holes in the shoulder pitch hub and the elbow disc, the recess in the elbow disc, and the two part-B clamps (the shoulder yaw clamp it used to make is gone, see `yaw_6803.py`; the elbow clamp is now the horn hub, see `elbow_horn_hub.py`).
 
 ```
 git -C ../.. worktree add /tmp/openg1_7aa2f41 7aa2f41
@@ -374,3 +385,11 @@ python wrist_horn_depth.py ../../STL/arms out_wrist_horn
 ```
 
 `DEEPEN` and the wrist roll limit (`r_clip` in `JOINTS`) are at the top. Copy the results from `out_wrist_horn/` over `STL/arms/`.
+
+Then `elbow_horn_hub.py` (on the parts with the elbow clamp, once only): the elbow clamp replaced by a 6 mm horn hub (horn grooves on the servo side, M3 inserts in the back), and the elbow disc's pocket and clamp recess turned into one 6 mm round recess with 4 counterbored M3 holes from the outside.
+
+```
+python elbow_horn_hub.py ../../STL/arms out_elbow_hub
+```
+
+`GROOVE`, `FLOOR`, `ARM_R`, `SCREW_R`, `INSERT` and the counterbore (`GRIP`) are at the top. Copy the STLs from `out_elbow_hub/` over `STL/arms/` and delete `*_elbow_horn_clamp.stl`. In `arm_assembly.scad` the hub replaces the clamp, 3.84 mm further along its own −z (already done).
