@@ -22,6 +22,7 @@ Away from the edits, the surface moves by less than about 0.15 mm.
 - `roll_screws.py <STL/arms>`: the roll link's two screw counterbores (yoke floor → yaw key) taken deeper at the same Ø6.6, so M3×16 replaces M3×50.
 - `servo_recess.py <STL/arms>`: room for a taller micro servo body: servo-shaped recess in the wrist pitch cap (down to the 6803), wrist roll holder floor cut out under the servo, wrist roll lead hole 2.6 mm taller.
 - `yaw_6803.py <STL/arms> <7aa2f41 STL/arms>`: shoulder yaw holder and horn plate rebuilt round a 6803-2RS and an MG92B (horn plate in two parts: key + Ø17 journal, and a horn cup under the bearing); upper arm and roll link untouched.
+- `yaw_horn_hub.py <STL/arms> <7aa2f41 arms>`: shoulder yaw horn cup replaced by a horn hub with a 1.5 mm back under the horn's arms, plus 2 pegs on part A's journal into the hub (run once).
 - `elbow_lead_channel.py <STL/arms>`: a 9 × 4.4 mm slot down the elbow pocket's end wall (holder and upper-arm lobe) so the servo lead and grommet slide down to the lead hole.
 - `wrist_horn_depth.py <STL/arms>`: wrist pitch and wrist roll horn pockets 2 mm deeper for the MG92B's taller spline; the plates' outsides are unchanged (run once).
 - `elbow_horn_hub.py <STL/arms>`: elbow clamp replaced by a horn hub (horn arm grooves on top, open Ø18.4 middle for the horn's gear, M3 inserts in the back) that the elbow disc screws onto from outside; horn 2.16 mm nearer the servo (run once).
