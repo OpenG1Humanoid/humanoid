@@ -49,6 +49,17 @@ The slots take a normal 23×12 micro servo ear (MG90S, MG92B, SG90): up to 33 mm
 
 ![Room for a taller wrist servo](../../Assets/wrist_servo_recess.png)
 
+**Wrist roll: lip under the 6805, so the wrist can't fall out.** The 6805 was pressed into the cap from below (the wrist side) up against a ledge, with nothing under it, so the hand's weight pulled the horn plate, the bearing and the whole wrist out of the cap. Now:
+- **Cap:** a 1.6 mm lip under the bearing's outer ring, with a Ø32.6 hole: smaller than the bearing (Ø37) but 1.9 mm clear of the turning inner ring. The ledge above the bearing is gone, so the seat (same Ø37.1, light press fit) runs right through and the **bearing goes in from the top** (the face against the holder), down onto the lip.
+- The bearing can't come back up either: the horn plate's shoulder sits 0.2 mm above its inner ring, so it's trapped between the lip and the plate.
+- **Wrist roll link:** the lip hangs 2.55 mm below where the cap used to end, so the top of the link (which turns under it) has a matching groove, 0.4 mm clear all round. Both copies of the link are changed (`links/` and the print copy in `actuators/wrist_roll/`).
+- Checked: bearing, cap, horn plate, holder, forearm and wrist roll link don't touch, and the bearing drops straight in from the top.
+- **Printing:** the lip is on the face the cap used to print on, so the cap file is turned over. It now prints on its flat top face, with the lip as the last layers: a 2.25 mm ring overhanging into the bore. It usually prints fine; if yours droops, add supports on the build plate only, inside the bore. `arm_assembly.scad` is updated to match.
+
+Reprint the wrist roll cap and the wrist roll link.
+
+![Wrist roll: lip under the bearing](../../Assets/wrist_roll_bearing_lip.png)
+
 Check your servo on `fit_tests/micro_servo_ear_test.stl` first. The standard servos keep their ears too (the DS32xx ears are aluminium).
 
 Two flange screws sat right where an ear has to pass, so they changed (same holes in the cap and the cartridge flange):
@@ -92,6 +103,15 @@ Reprint part A (`hornplate`) and the hub (`horn_hub`).
 
 ![Shoulder yaw hub: M2x8 into inserts](../../Assets/shoulder_yaw_hub_inserts.png)
 
+**Shoulder yaw: pegs removed, screws further into the hub.** The 2 pegs on the end of part A's journal didn't fit, so:
+- **Part A:** the pegs are cut off flush with the journal end. The 2 counterbores now go **6.85 mm** deep (they were 6.2), so an **M2×8** goes **2.9 mm into the hub's 3 mm insert** (it was 2.25). The head's outer edge is then 0.1 mm below the 6803's inner ring, which turns with part A, so nothing rubs. The counterbore breaks 0.25 mm into the foot of the journal beside the key, below where the bearing sits.
+- **Hub:** the 2 peg sockets are filled. The insert holes and horn grooves are unchanged.
+- The twist now goes horn → hub → the 2 screws and the glue to part A.
+
+Reprint part A (`hornplate`) and the hub (`horn_hub`).
+
+![Shoulder yaw: pegs removed, screws deeper](../../Assets/shoulder_yaw_hub_nopegs.png)
+
 
 **Shoulder roll: ear screws and cable.** The standard servo's 4 ear holes (49.5 × 10 mm) each get a screw from underneath, through the ear and up into the step the ears sit against:
 - the two at the spline end go into **M3 heat-set inserts** in the holder (M3×8);
@@ -121,6 +141,18 @@ Reprint part A (`hornplate`) and the hub (`horn_hub`).
 The old route (in at the spline end, round the bearing, along the cap) still exists but isn't needed.
 
 ![Shoulder roll lead hole moved to the shaft end](../../Assets/shoulder_roll_lead_shaft_end.png)
+
+**Shoulder roll: cap 2 mm thinner.** The cap was 8.75 mm thick: a 5 mm seat for the 6803 idler bearing, open on the outer face, and a 3.75 mm plate behind it. The holder's flange sits on the cap's inner face, so that face stays where it is. Now:
+- 2 mm is cut off the **outer face** (the one towards the roll link's back ear), so the cap is **6.75 mm** and about 4.3 cm³ lighter (18.3 → 14.0 cm³).
+- The bearing seat (same Ø26.1 × 5) moves 2 mm in with it, so the plate behind the bearing is now 1.75 mm. The hole in that plate, which clears the bearing's inner ring, is unchanged, so the outer ring still sits on a ledge.
+- The 4 flange screw counterbores are 2 mm shallower but still end at the same place, so the screws are the same length.
+- The **idler pin is 2 mm longer** at its tip, so it still goes 4.7 mm into the bearing, as before. It now ends 2 mm short of the holder. Its flange and the 3 countersunk screws are unchanged.
+- The cap's outer face is now 2 mm below the pitch link's back face, so the gap to the roll link's back ear goes from 0.15 mm to 2.15 mm. Checked: bearing, pin, cap, holder, pitch link and roll link don't touch.
+- The file keeps its frame, so the assembly is unchanged. The cap now starts 2 mm above z 0 in its file; the slicer drops it onto the bed, and it prints the same way up as before.
+
+Reprint the shoulder roll cap and the idler pin.
+
+![Shoulder roll cap 2 mm thinner](../../Assets/shoulder_roll_cap_thinner.png)
 
 **Holders that wouldn't go in.** The elbow holder's flange couldn't get past a lip on the face of the upper-arm lobe. The same kind of lip, only smaller, was in front of the shoulder-roll, wrist-roll and wrist-pitch flanges. Each recess is now cut back to the flange and cap outline plus 0.25 mm, from the flange seat out through the face. Every holder now slides in, with its servo in place, without touching the link.
 
@@ -274,13 +306,13 @@ It needs supports in either orientation.
 
 **Shoulder yaw: servo dropped into the upper arm, everything screwed from the top**
 
-Parts in `actuators/shoulder_yaw/`: `cartridge`, `hornplate` (part A: key + journal + 2 pegs), `horn_hub` (part B), and the upper arm itself (`shoulder_yaw_link`, a print-oriented copy of `links/*_shoulder_yaw_link.stl`). There is no back cap any more: the floor of the upper-arm pocket does that job.
+Parts in `actuators/shoulder_yaw/`: `cartridge`, `hornplate` (part A: key + journal), `horn_hub` (part B), and the upper arm itself (`shoulder_yaw_link`, a print-oriented copy of `links/*_shoulder_yaw_link.stl`). There is no back cap any more: the floor of the upper-arm pocket does that job.
 
 1. Press 2 M3 inserts into the pocket floor in the top of the upper arm, and 2 into the end face of the horn plate's hex key.
 2. Trim about 1 mm off each MG92B ear tip. Put the servo in the cartridge, spline towards the ring, sliding its ears up the slots at each end until the case top seats. Screw both ears to the blocks with M2×5 self-tapping screws, from the open end. Leave the lead hanging out of the spline end.
 3. Lower the cartridge into the top of the upper arm, ring up, flush with the top face. The ear blocks go down the reliefs at each end of the pocket. Push the plug out through the opening in the side of the arm at the spline end.
 4. From the top, fit 2× M3×30 down through the two holes in the ring into the counterbored holes in the cartridge lugs and the floor inserts. Do this before the bearing goes in: the bearing covers part of those holes.
-5. Build the horn plate: press the 6803 onto part A's journal from the journal end, glue the cross horn (arms trimmed to 9 mm from the centre) into the grooves on top of the horn hub, flat face up, boss down through the hole in its back. (Before gluing, press 2 M2 inserts into the hub's grooved face, flush, and check the horn still drops into the grooves.) Put part A on top so its 2 pegs drop into the hub's sockets, then screw them together with 2 × M2×8 from the key end face, down the deep counterbores. Drop the whole thing into the cartridge ring, horn onto the spline, and press the 6803 into its seat. Fit the servo's centre screw through the key.
+5. Build the horn plate: press the 6803 onto part A's journal from the journal end, glue the cross horn (arms trimmed to 9 mm from the centre) into the grooves on top of the horn hub, flat face up, boss down through the hole in its back. (Before gluing, press 2 M2 inserts into the hub's grooved face, flush, and check the horn still drops into the grooves.) Put part A on top, line up the holes and screw them together with 2 × M2×8 from the key end face, down the deep counterbores. Drop the whole thing into the cartridge ring, horn onto the spline, and press the 6803 into its seat. Fit the servo's centre screw through the key.
 6. Offer the upper arm up to the roll link: the hex key goes into the socket in the bottom of the roll link.
 7. From inside the yoke, drop 2× M3×16 down the counterbores in the yoke floor and screw them into the key's inserts with a long 2.5 mm hex key.
 
@@ -288,7 +320,7 @@ The arm hangs from the roll link through the horn plate and the 6803. The servo 
 
 **Wrist roll, loaded from the front with a bearing cap**
 1. Put the cartridge in the forearm end. Feed the servo's plug into the hole at the shaft end of the pocket and out through the side of the forearm, then push the servo in, bottom first, with its ears in the slots at each end. Screw both ears to the blocks under them from the front (M2×5).
-2. Put the 6805 in the cap. Trim the horn arms to 11 mm from the centre and fix the horn in the horn plate's pocket, then fit the horn plate and centre screw.
+2. Press the 6805 into the cap from the top (the face against the holder), down onto the lip. Trim the horn arms to 11 mm from the centre and fix the horn in the horn plate's pocket. Push the horn plate into the bearing from the top, so its shoulder sits on the inner ring, then offer the cap up so the horn goes onto the spline, and fit the centre screw.
 3. Screw cap + flange down. The screw next to the long end of the servo goes straight into the forearm (no insert): use an M3×12.
 4. From inside the wrist-roll cup, fit 4× M3×6 through the base into the plate.
 
@@ -445,6 +477,30 @@ python yaw_hub_inserts.py ../../STL/arms out_yaw_inserts
 ```
 
 `JOIN_R`, `CB_DEPTH` and `INSERT_D` / `INSERT_DEPTH` are at the top. Copy the results from `out_yaw_inserts/` over `STL/arms/`.
+
+Then `wrist_roll_lip.py` (on the current `STL/arms`, once only): a lip under the wrist roll 6805 in the cap (the ledge above it removed, so the bearing goes in from the top), a matching groove in the top of the wrist roll link, and the cap file turned over to print on its flat top face (it rewrites `arm_assembly.scad` to match).
+
+```
+python wrist_roll_lip.py ../../STL/arms out_wrist_lip
+```
+
+`LIP_ID`, `LIP_T` and `CLEAR` are at the top. Copy the results from `out_wrist_lip/` (including `arm_assembly.scad`) over `STL/arms/`.
+
+Then `yaw_hub_nopegs.py` (on the current `STL/arms`, once only, after `yaw_hub_inserts.py`): the shoulder yaw pegs cut off part A, the hub's peg sockets filled, and part A's counterbores taken to 6.85 mm so the M2×8 goes 2.9 mm into the insert.
+
+```
+python yaw_hub_nopegs.py ../../STL/arms out_yaw_nopegs
+```
+
+Copy the results from `out_yaw_nopegs/` over `STL/arms/`.
+
+Then `roll_cap_thin.py` (on the current `STL/arms`, once only): the shoulder roll cap 2 mm thinner from its outer face, with the bearing seat moved in to match and the idler pin 2 mm longer.
+
+```
+python roll_cap_thin.py ../../STL/arms out_roll_cap
+```
+
+`THIN` is at the top. Copy the results from `out_roll_cap/` over `STL/arms/`.
 
 Then `roll_lead_side.py` (on the current `STL/arms`, once only): the shoulder roll lead hole moved from the far end of the servo to the shaft end; the old hole in the pitch link is filled flush with the outside.
 

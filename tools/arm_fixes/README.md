@@ -27,6 +27,9 @@ Away from the edits, the surface moves by less than about 0.15 mm.
 - `roll_ear_nuts.py <STL/arms>`: M3 nut traps for the shoulder roll's 2 far-end ear screws in the shoulder pitch link (slot out to the holder pocket) and a 0.2 mm relief in the holder wall (run once).
 - `roll_lead_side.py <STL/arms>`: shoulder roll lead hole moved from the far end of the servo to the shaft end; the old hole in the shoulder pitch link filled flush (run once).
 - `yaw_hub_inserts.py <STL/arms>`: shoulder yaw part A / horn hub joined with M2×8 into M2 heat-set inserts in the hub (deeper counterbores in A, Ø3.2 insert holes in the hub; run once).
+- `roll_cap_thin.py <STL/arms>`: shoulder roll cap 2 mm thinner from its outer face, bearing seat moved in to match, idler pin 2 mm longer (run once).
+- `wrist_roll_lip.py <STL/arms>`: lip under the wrist roll 6805 so the wrist can't pull it out, matching groove in the wrist roll link, cap turned over for printing, `arm_assembly.scad` updated (run once).
+- `yaw_hub_nopegs.py <STL/arms>`: shoulder yaw pegs removed from part A, hub peg sockets filled, part A counterbores 6.85 mm deep so the M2×8 goes 2.9 mm into the insert (run once, after `yaw_hub_inserts.py`).
 - `elbow_lead_channel.py <STL/arms>`: a 9 × 4.4 mm slot down the elbow pocket's end wall (holder and upper-arm lobe) so the servo lead and grommet slide down to the lead hole.
 - `wrist_horn_depth.py <STL/arms>`: wrist pitch and wrist roll horn pockets 2 mm deeper for the MG92B's taller spline; the plates' outsides are unchanged (run once).
 - `elbow_horn_hub.py <STL/arms>`: elbow clamp replaced by a horn hub (horn arm grooves on top, open Ø18.4 middle for the horn's gear, M3 inserts in the back) that the elbow disc screws onto from outside; horn 2.16 mm nearer the servo (run once).

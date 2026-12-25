@@ -30,3 +30,11 @@ python camera_cable.py /tmp/openg1_7aa2f41/STL/head out_camera_cable
 ```
 
 Slot and opening sizes are `FLOOR` and `NECK` at the top of the script.
+
+## Smart head panels
+
+`STL/head/smart_head/` has a second set of panels for the same frame: an OLED power display with a
+regulator shelf, an 8 × 8 LED matrix, a speaker, a MEMS microphone, an ambient light sensor, power LEDs,
+and servo pop-up lights in the two front panels. The panels in this folder stay the default. See
+[smart_head/README.md](smart_head/README.md), and set `smart_head = true` in `STL/robot_assembly.scad` to
+show them.

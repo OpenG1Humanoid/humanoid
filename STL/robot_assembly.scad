@@ -22,6 +22,7 @@ show_right = true;
 show_legs = true;
 show_torso = false;
 show_head = false;
+smart_head = false; // head with the smart panels (head/smart_head/): displays, sensors, pop-up lights
 knee_variant = "ankle"; // [ankle, integrated]
 pelvis_variant = "waist"; // [waist, integrated]
 show_links = false;
@@ -250,7 +251,8 @@ module torso_link(){
   if (show_torso) color([0.75,0.78,0.82]) for (f=["back_panel","bottom_plate","compute_tray","driver_tray","front_panel","hatch_L","hatch_R","shoulder_block_L","shoulder_block_R","top_panel"]) import(str("torso_frame/",f,".stl"), convexity=10);
   if (show_left) left_shoulder_pitch_link();
   if (show_right) right_shoulder_pitch_link();
-  if (show_head) translate([3.9635,0,-44]) color([0.3,0.3,0.32]) { import("head/frame_mm.stl", convexity=10); for (i=[0:4]) import(str("head/panel_",i,"_mm.stl"), convexity=10); import("head/brow_left_mm.stl"); import("head/brow_right_mm.stl"); }
+  if (show_head) translate([3.9635,0,-44]) color([0.3,0.3,0.32]) { import("head/frame_mm.stl", convexity=10); for (i=[0:4]) import(str(smart_head ? "head/smart_head/panel_" : "head/panel_",i,"_mm.stl"), convexity=10); import("head/brow_left_mm.stl"); import("head/brow_right_mm.stl"); }
+  if (show_head && smart_head) translate([3.9635,0,-44]) for (s=["left","right"]) { color([0.25,0.55,0.9]) import(str("head/smart_head/popup_flap_",s,".stl"), convexity=10); color([0.95,0.8,0.2]) import(str("head/smart_head/popup_servo_gear_",s,".stl"), convexity=10); }
 }
 module robot(){
   // pelvis frame

@@ -61,7 +61,7 @@ module left_elbow_link(){
     if (show_links) link_col() import("left/links/left_elbow_link.stl", convexity=10);
     if (show_actuators) color([0.95,0.85,0.2]) multmatrix([[1.000000,0.000000,0.000000,0.000000],[0.000000,0.000000,-1.000000,26.480060],[0.000000,1.000000,0.000000,0.000000],[0.000000,0.000000,0.000000,1.000000]]) import("left/actuators/elbow/left_elbow_horn_hub.stl", convexity=10);
     if (show_actuators) {
-      color([0.2,0.6,0.9]) multmatrix([[0.000000,0.000000,-1.000000,99.570101],[0.000000,1.000000,0.000000,5.162960],[1.000000,0.000000,0.000000,-9.895393],[0.000000,0.000000,0.000000,1.000000]]) import("left/actuators/wrist_roll/left_wrist_roll_cap.stl", convexity=10);
+      color([0.2,0.6,0.9]) multmatrix([[0.000000,0.000000,1.000000,85.967195],[0.000000,-1.000000,0.000000,5.162960],[1.000000,0.000000,0.000000,-9.895393],[0.000000,0.000000,0.000000,1.000000]]) import("left/actuators/wrist_roll/left_wrist_roll_cap.stl", convexity=10);
       color([0.95,0.55,0.15]) multmatrix([[0.000000,0.000000,-1.000000,85.972095],[0.000000,1.000000,0.000000,5.163204],[1.000000,0.000000,0.000000,-9.895439],[0.000000,0.000000,0.000000,1.000000]]) import("left/actuators/wrist_roll/left_wrist_roll_cartridge.stl", convexity=10);
     }
     left_wrist_roll_link();
@@ -139,7 +139,7 @@ module right_elbow_link(){
     if (show_links) link_col() import("right/links/right_elbow_link.stl", convexity=10);
     if (show_actuators) color([0.95,0.85,0.2]) multmatrix([[1.000000,0.000000,0.000000,0.000000],[0.000000,0.000000,1.000000,-26.480349],[0.000000,-1.000000,0.000000,0.000000],[0.000000,0.000000,0.000000,1.000000]]) import("right/actuators/elbow/right_elbow_horn_hub.stl", convexity=10);
     if (show_actuators) {
-      color([0.2,0.6,0.9]) multmatrix([[0.000000,0.000000,-1.000000,99.570101],[0.000000,1.000000,0.000000,-5.162960],[1.000000,0.000000,0.000000,-9.895632],[0.000000,0.000000,0.000000,1.000000]]) import("right/actuators/wrist_roll/right_wrist_roll_cap.stl", convexity=10);
+      color([0.2,0.6,0.9]) multmatrix([[0.000000,0.000000,1.000000,85.967195],[0.000000,-1.000000,0.000000,-5.162960],[1.000000,0.000000,0.000000,-9.895632],[0.000000,0.000000,0.000000,1.000000]]) import("right/actuators/wrist_roll/right_wrist_roll_cap.stl", convexity=10);
       color([0.95,0.55,0.15]) multmatrix([[0.000000,0.000000,-1.000000,85.972095],[0.000000,1.000000,0.000000,-5.163212],[1.000000,0.000000,0.000000,-9.895439],[0.000000,0.000000,0.000000,1.000000]]) import("right/actuators/wrist_roll/right_wrist_roll_cartridge.stl", convexity=10);
     }
     right_wrist_roll_link();
