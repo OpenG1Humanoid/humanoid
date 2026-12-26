@@ -71,6 +71,19 @@ its hole (it can't fall into the block), and a long 4 mm hex key reaches it from
 Fitting: put the shoulder block on the rails, drop the 4 M5 bolts down the shafts and tighten them with a
 long hex key. Then fit the servo and hatch as before.
 
+### Shoulder hatches: recess for the servo
+
+![shoulder hatch servo recess](../../Assets/shoulder_hatch_servo_recess.png)
+
+The hatch's underside sat only 0.6 mm above the top of the shoulder pitch servo's case as drawn (38.5 mm tall). The real servos stand 1–2 mm taller than that, so they pushed the hatch out until it stood proud of the shoulder block and the arm's pitch link couldn't go on.
+
+- **Recess:** each hatch now has a recess on its underside the shape of the servo's case (40 × 20 mm + 0.5 mm all round), **3 mm deep**. A case up to about 3 mm taller than the drawing still leaves the hatch sitting flush.
+- **Horn opening:** over most of the servo the hatch is 8–9 mm thick, so at least 5.5 mm is left. Round the horn opening the hatch was only 2.4 mm thick, inside the recess the arm's hub sits in, so there the recess goes through and the opening gets bigger over the servo. It's covered by the arm.
+- **Unchanged:** the outside, edges, fit gap and screw holes. Still one watertight part, and nothing touches the shoulder block.
+- **Printing:** the hatch prints on this face, so the recess just opens onto the bed. No supports.
+
+Reprint `hatch_L` and `hatch_R` (or the `print/` copies). Nothing else changes.
+
 ## Checks (all parts)
 
 | check | result |
@@ -114,6 +127,15 @@ python shoulder_bolt_access.py ../../STL/torso_frame out_bolt_access   # writes 
 ```
 
 Run it once only. `BORE_D` and `WALL` are at the top. Copy the results over `STL/torso_frame/`.
+
+The hatch servo recess was added by `tools/torso_fixes/hatch_servo_recess.py`:
+
+```
+cd tools/torso_fixes
+python hatch_servo_recess.py ../../STL/torso_frame out_hatch_recess   # writes both hatches and their print/ copies
+```
+
+Run it once only. `DEPTH` and `CLEAR` are at the top. Copy the results over `STL/torso_frame/`.
 
 ## ESC bay in the stomach, with a Jetson Nano above it
 
