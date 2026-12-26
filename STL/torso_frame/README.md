@@ -114,3 +114,61 @@ python shoulder_bolt_access.py ../../STL/torso_frame out_bolt_access   # writes 
 ```
 
 Run it once only. `BORE_D` and `WALL` are at the top. Copy the results over `STL/torso_frame/`.
+
+## ESC bay in the stomach, with a Jetson Nano above it
+
+![ESC bay from the front and back](../../Assets/torso_esc_bay_inside.png)
+![Vents and fan guard](../../Assets/torso_esc_bay_outside.png)
+
+`esc_tray.stl` holds the B-G431B-ESC1 boards with their daughterboards still attached: **14 places**, for 13 motors
+(6 per leg and the waist) and one spare. The boards stand on edge so the air runs between them, from the front vents
+to an 80 mm fan in the back panel. The vents are at the front because the boards are right behind them; at the sides
+the 2020 posts and the arms are in the way. A **Jetson Nano developer kit** (100 × 80 mm) sits above the fan, ports up.
+
+| Part | Change |
+|---|---|
+| `esc_tray` | New. Slides in from the front between the front posts and screws to their front faces |
+| `back_panel` | Seat for an 80 × 80 × 25 mm fan on the inside, hex guard (31 cm² open), 4 screw holes 71.5 mm apart |
+| `front_panel` | Hex vents (33 cm² open) in front of the boards |
+| `bottom_plate` | The two Ø14 side cable holes are now 14 × 40 mm slots for the motor cables |
+| `compute_tray` | Round window over the fan, and 4 screw posts for the Jetson Nano (holes 86 × 58 mm) |
+| `driver_tray` | Shortened to 72.5 mm so the USB plugs fit under it. Its lower bolts moved up to z 133 |
+
+**Print:** files in `print/`, `esc_tray` floor down with no supports, in PETG or ASA (the boards may get too hot for PLA).
+Reprint the five changed parts too.
+
+### Hardware
+- 80 × 80 × 25 mm fan (or 15 mm thick, which leaves more room) and 4 fan screws from outside, or 4 × M4×35 countersunk with nuts
+- 4 × M5×10 **button heads** and T-nuts for the ESC tray (socket heads would touch the front panel)
+- 4 × M2.5×10 for the Jetson; they cut their own thread in the posts (Ø2.1 holes)
+- 16 × 2.5 mm zip ties, and 3 mm soft foam tape
+- Right-angle micro-USB cables for the 4 rear places that sit under the Jetson; straight plugs clear it by only about 3 mm
+
+### Fitting the ESCs
+1. Put two strips of foam tape on the fin behind each board, above and below the window.
+2. Board against the foam: motor-wire end **down**, USB **up**, MOSFETs facing **away** from the fin. The daughterboard
+   end rests on the small ledge.
+3. Two zip ties hold each pair of boards that sit back to back on a fin. They run in the notches and the middle
+   holes. Snug only: they cross the MOSFETs.
+4. Motor wires go straight down through the slot under each board. Use connectors below the tray so it can come out.
+5. Slide the tray in from the front and fit the 4 M5 screws. The front panel goes on last.
+6. Fan arrow pointing **out of the back**, so the boards get fresh air first.
+
+### Fitting the Jetson Nano
+![Jetson tray](../../Assets/torso_jetson_tray.png)
+
+1. Screw the Jetson to the tray on the bench, ports up, DC jack at the robot's left.
+2. Slide the tray in from the side, with the panels off, and fit 3 of its M5 bolts. The fourth hole (top, robot's right)
+   is hidden behind the Jetson, so leave it empty.
+3. Cables go up through the opening in the top of the frame. The DC jack, HDMI/DisplayPort, USB and Ethernet are clear.
+   The **micro-USB port is under the frame rail and can't be used**.
+
+### Checked
+With mock boards (ESC 41 × 30 mm from ST UM2516, 5 mm pot, 20 mm USB plugs; Jetson Nano 100 × 80 × 29 mm), motor wires,
+fan and 2020 frame: nothing overlaps, and the loaded ESC tray slides out forwards without touching the frame. Smallest
+gaps: 0.9 mm fan to compute tray, 1.0 mm Jetson ports to the frame, 1.4 mm ESC tray to front panel, 3.0 mm straight ESC
+USB plugs to the Jetson heatsink. ESC part heights are estimates and the Jetson hole and port positions come from
+other people's measurements, so check both against your boards first. Nothing has been printed, and cooling has not been tested.
+
+![Section](../../Assets/torso_esc_bay_section.png)
+![ESC tray](../../Assets/torso_esc_tray.png)

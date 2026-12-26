@@ -122,7 +122,7 @@
   "size_mm": [
    114.0,
    124.0,
-   4.0
+   12.0
   ]
  },
  "driver_tray": {
@@ -134,9 +134,21 @@
   "support_area_cm2": 0.0,
   "bed_contact_cm2": 133.1,
   "size_mm": [
-   114.0,
+   72.5,
    124.0,
    4.0
+  ]
+ },
+ "esc_tray": {
+  "face_down_in_torso_frame": [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  "size_mm": [
+   67.0,
+   122.0,
+   48.0
   ]
  }
 }
