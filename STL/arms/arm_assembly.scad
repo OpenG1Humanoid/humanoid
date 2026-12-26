@@ -50,8 +50,7 @@ module left_wrist_roll_link(){
   multmatrix([[1.000000,0.000000,0.000000,100.000000],[0.000000,1.000000,0.000000,1.887910],[0.000000,0.000000,1.000000,-10.000000],[0.000000,0.000000,0.000000,1.000000]]) rotate(a=l_wrist_roll, v=[1,0,0]) {
     if (show_links) link_col() import("left/links/left_wrist_roll_link.stl", convexity=10);
     if (show_actuators) {
-      color([0.3,0.8,0.3]) multmatrix([[0.000000,0.000000,-1.000000,0.000352],[0.000000,1.000000,0.000000,0.000807],[1.000000,0.000000,0.000000,-0.002433],[0.000000,0.000000,0.000000,1.000000]]) import("left/actuators/wrist_roll/left_wrist_roll_hornplate.stl", convexity=10);
-      color([0.3,0.8,0.3]) multmatrix([[0.000000,0.000000,-1.000000,1.772352],[0.000000,1.000000,0.000000,0.000807],[1.000000,0.000000,0.000000,-0.002433],[0.000000,0.000000,0.000000,1.000000]]) import("left/actuators/wrist_roll/left_wrist_roll_hornplate_cap.stl", convexity=10);
+      color([0.3,0.8,0.3]) multmatrix([[0.000000,0.000000,1.000000,-9.037177],[0.000000,-1.000000,0.000000,0.000807],[1.000000,0.000000,0.000000,-0.002433],[0.000000,0.000000,0.000000,1.000000]]) import("left/actuators/wrist_roll/left_wrist_roll_hornplate.stl", convexity=10);
       color([0.3,0.8,0.3]) multmatrix([[-1.000000,0.000000,0.000000,37.998945],[0.000000,0.000000,-1.000000,20.600972],[0.000000,-1.000000,0.000000,-0.002086],[0.000000,0.000000,0.000000,1.000000]]) import("left/actuators/wrist_pitch/left_wrist_pitch_hornplate.stl", convexity=10);
     }
     left_wrist_pitch_link();
@@ -129,8 +128,7 @@ module right_wrist_roll_link(){
   multmatrix([[1.000000,0.000000,0.000000,100.000000],[0.000000,1.000000,0.000000,-1.887910],[0.000000,0.000000,1.000000,-10.000000],[0.000000,0.000000,0.000000,1.000000]]) rotate(a=r_wrist_roll, v=[1,0,0]) {
     if (show_links) link_col() import("right/links/right_wrist_roll_link.stl", convexity=10);
     if (show_actuators) {
-      color([0.3,0.8,0.3]) multmatrix([[0.000000,0.000000,-1.000000,0.000352],[0.000000,1.000000,0.000000,-0.000807],[1.000000,0.000000,0.000000,-0.002433],[0.000000,0.000000,0.000000,1.000000]]) import("right/actuators/wrist_roll/right_wrist_roll_hornplate.stl", convexity=10);
-      color([0.3,0.8,0.3]) multmatrix([[0.000000,0.000000,-1.000000,1.772352],[0.000000,1.000000,0.000000,-0.000807],[1.000000,0.000000,0.000000,-0.002433],[0.000000,0.000000,0.000000,1.000000]]) import("right/actuators/wrist_roll/right_wrist_roll_hornplate_cap.stl", convexity=10);
+      color([0.3,0.8,0.3]) multmatrix([[0.000000,0.000000,1.000000,-9.031605],[0.000000,-1.000000,0.000000,-0.000807],[1.000000,0.000000,0.000000,-0.002433],[0.000000,0.000000,0.000000,1.000000]]) import("right/actuators/wrist_roll/right_wrist_roll_hornplate.stl", convexity=10);
       color([0.3,0.8,0.3]) multmatrix([[-1.000000,0.000000,0.000000,37.998945],[0.000000,0.000000,1.000000,-20.600972],[0.000000,1.000000,0.000000,-0.002086],[0.000000,0.000000,0.000000,1.000000]]) import("right/actuators/wrist_pitch/right_wrist_pitch_hornplate.stl", convexity=10);
     }
     right_wrist_pitch_link();

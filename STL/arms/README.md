@@ -27,7 +27,7 @@ fit_tests/         print these first (horn pockets, micro-servo ear slots)
 | Shoulder roll | Pitch link | **Standard 40×20, 35 kg·cm** (DS3235) | Yoke: horn plate in the front ear, **6803** on the back. |
 | Shoulder yaw | Top of the upper arm (yaw link) | **Micro 23×12, TowerPro MG92B** (holder sized for it) | **6803** in the cartridge's top ring around the horn plate's journal. The horn plate keys up into a hex socket in the bottom of the roll link. |
 | Elbow | Upper-arm (yaw-link) lobe | Standard 40×20 (DS3218 / DS3235) | Horn glued into the horn hub, which the elbow disc screws onto. |
-| Wrist roll | Forearm end | Micro 23×12 (MG90S / MG92B) | Front **6805** bearing around the horn plate. |
+| Wrist roll | Forearm end | Micro 23×12 (MG90S / MG92B) | **6803** in the cap, on the horn plate's Ø17 journal; the wrist link clamps its inner ring. |
 | Wrist pitch | Wrist-pitch link, lobe 1 | Micro 23×12 | Yoke: horn plate in the front ear, **6803** on the back. |
 | Wrist yaw | Wrist-pitch link, lobe 2 | Micro 23×12 | Yoke: horn plate in the front ear, **6803** on the back. |
 
@@ -51,7 +51,7 @@ The slots take a normal 23×12 micro servo ear (MG90S, MG92B, SG90): up to 33 mm
 
 **Wrist roll: lip under the 6805, so the wrist can't fall out.** The 6805 was pressed into the cap from below (the wrist side) up against a ledge, with nothing under it, so the hand's weight pulled the horn plate, the bearing and the whole wrist out of the cap. Now:
 - **Cap:** a 1.6 mm lip under the bearing's outer ring, with a Ø32.6 hole: smaller than the bearing (Ø37) but 1.9 mm clear of the turning inner ring. The ledge above the bearing is gone, so the seat (same Ø37.1, light press fit) runs right through and the **bearing goes in from the top** (the face against the holder), down onto the lip.
-- The bearing can't come back up either: the horn plate's shoulder sits 0.2 mm above its inner ring, so it's trapped between the lip and the plate. (The plate now clamps the inner ring with a full flange and a cap ring, see below.)
+- The bearing can't come back up either: the horn plate's shoulder sits 0.2 mm above its inner ring, so it's trapped between the lip and the plate.
 - **Wrist roll link:** the lip hangs 2.55 mm below where the cap used to end, so the top of the link (which turns under it) has a matching groove, 0.4 mm clear all round. Both copies of the link are changed (`links/` and the print copy in `actuators/wrist_roll/`).
 - Checked: bearing, cap, horn plate, holder, forearm and wrist roll link don't touch, and the bearing drops straight in from the top.
 - **Printing:** the lip is on the face the cap used to print on, so the cap file is turned over. It now prints on its flat top face, with the lip as the last layers: a 2.25 mm ring overhanging into the bore. It usually prints fine; if yours droops, add supports on the build plate only, inside the bore. `arm_assembly.scad` is updated to match.
@@ -60,32 +60,35 @@ Reprint the wrist roll cap and the wrist roll link.
 
 ![Wrist roll: lip under the bearing](../../Assets/wrist_roll_bearing_lip.png)
 
-**Wrist roll: horn plate snug in the 6805, with a cap ring that clamps it.** The horn plate's journal was Ø24.95, loose in the 6805's Ø25 bore. Its only shoulder was four small tabs between the horn arms. Nothing held it on the wrist side of the bearing, so it rattled and could work out. Now:
+**Wrist roll: rebuilt round a 6803.** The wrist roll had the only 6805 in the arm. The horn plate's Ø24.95 journal was loose in it, and nothing held the plate on the wrist side. It now uses a **6803-2RS (17×26×5)**, the same bearing as the yokes and the shoulder yaw. The servo, its holder and the horn pocket haven't moved. Now:
+- **Cap:**
+  - The Ø37.1 seat is filled and a **Ø26.1 × 5 seat** cut for the 6803.
+  - It sits on a 1.6 mm lip with a Ø21.2 hole, the same as the shoulder yaw ledge. The lip carries the outer ring and clears the turning inner ring by 0.7 mm.
+  - The bearing still goes in from the top (the holder side). The cap still prints on its flat top face, with the lip as the last layers: a 2.45 mm overhang into the bore.
 - **Horn plate:**
-  - The journal is **Ø25.15**, a push fit in the bearing. If yours is too tight, sand it lightly. If it's still loose, raise `JOURNAL_D`.
-  - The tabs are now one **full flange** (Ø28.6) that carries the inner ring all round. The horn slots are closed beyond 11.05 mm from the centre, so **the horn arms still need trimming to 11 mm**.
-  - The wrist face is cut back 0.33 mm, so it stops just short of the bearing.
-  - There are 4 new Ø1.6 pilots in the wrist face for the cap ring's screws. They sit under the horn arms, with 1 mm of plate left over the horn pocket.
-- **New cap ring** (`*_wrist_roll_hornplate_cap.stl`):
-  - A Ø31 × 2 mm disc under the bearing, inside the cap's lip with 0.8 mm clearance.
-  - **4 × M2×5 self-tappers** screw it to the plate, so it presses on the inner ring. That traps the inner ring between the ring and the plate's flange, and the plate, bearing and ring become one unit that can't come apart.
-  - Its face is stepped back 0.3 mm beyond the inner ring, so it can't rub the bearing's seals.
-  - It has holes for the 4 M3 link screws, and a Ø5.2 hole in the middle for the servo's centre screw.
+  - **Head:** above the bearing, Ø25 with the same horn pocket. It sits on the inner ring and is 0.3 mm clear of the outer ring.
+  - **Journal:** below the head, a **Ø17.1 journal** goes through the bearing as a push fit. It stops 0.1 mm short of the bearing's far face.
+  - **Inserts:** the old M3 insert holes are filled. **4 new M3 inserts** (Ø4.0 × 4.4) go into the journal end, 5.5 mm from the centre, between the horn arms. That leaves 1.0 mm of plastic to the journal's outside and to the centre hole, so **press the inserts in before the bearing goes on**. If the journal bulges, sand it back.
+  - **Printing:** the file is turned over to print on its servo face. The horn slots and hub open onto the bed, and the pocket floor bridges over them.
 - **Wrist roll link:**
-  - The raised face that sat just under the bearing is cut back to the groove floor, 1.77 mm, to make room for the cap ring.
-  - It has Ø4.4 × 1.8 recesses for the M2 heads.
-  - The M3 counterbores are 1.4 mm shallower, so 2.6 mm of link stays under each head. **Use M3×8** there (was M3×6); they go 3.3 mm into the plate's inserts.
+  - Its face is cut back to a **Ø19.8 boss** that presses on the bearing's inner ring from below.
+  - An annular groove round the boss clears the new lip by 0.4 mm.
+  - The old M3 holes are filled. 4 new holes, matching the inserts, have 3 mm of link under the head and Ø6.0 counterbores from the cup. **Use M3×6** socket heads (3 mm into the inserts).
   - Both copies of the link are changed (`links/` and the print copy in `actuators/wrist_roll/`).
-- The hand's weight now goes wrist link → cap ring → inner ring → 6805 → lip → cap, not through the servo.
-- **Checked:** the journal is the only overlap with the bearing, the intended 0.075 mm a side. Everything else is clear over the whole ±113° range, on both sides: the cap ring with the bearing's outer ring and the cap's lip; the plate with the cap, holder and forearm; the link with all of them.
-- **Printing:**
-  - Print the plate as before, wrist face down. The flange overhangs 1.7 mm, the same as the old tabs.
-  - Print the cap ring flat, the plain face down.
-- `arm_assembly.scad` shows the cap ring.
+- **Load path:**
+  - The link's 4 screws clamp the inner ring between the link's boss and the plate's head, so the plate, bearing and wrist link are one unit.
+  - The hand's weight goes link → screws → plate head → inner ring → 6803 → lip → cap. Side loads go into the bearing, and the servo only turns the joint.
+  - The horn can't be pulled off the spline: the plate can't move away from the servo. Still fit the centre screw.
+- **Horn screws:** under the horn arms there is 6.2 mm of plate inside 8.5 mm from the centre, but only 1.0 mm further out. Screw the horn through its holes within 8 mm of the centre (M2×6), and glue it.
+- **Checked:**
+  - Over the whole ±113° range, on both sides, nothing touches: cap, holder, forearm, the 6803's outer ring, the plate, the wrist link and the turning inner ring.
+  - The journal overlaps the bearing bore only by the intended 0.05 mm a side.
+  - The horn pocket is identical to before.
+  - The link still clears the wrist pitch holder, cap and horn plate.
 
-Reprint the wrist roll horn plate, the cap ring and the wrist roll link.
+Reprint the wrist roll cap, horn plate and wrist roll link. The 6805 is no longer used.
 
-![Wrist roll horn plate and cap ring](../../Assets/wrist_roll_hornplate_cap.png)
+![Wrist roll rebuilt round a 6803](../../Assets/wrist_roll_6803.png)
 
 Check your servo on `fit_tests/micro_servo_ear_test.stl` first. The standard servos keep their ears too (the DS32xx ears are aluminium).
 
@@ -286,8 +289,7 @@ It needs supports in either orientation.
 |---|---|---|
 | Standard 40×20 servo | 2 (+1 in torso) | Shoulder roll, elbow |
 | Micro 23×12 servo | 4 | Shoulder yaw, wrist roll, pitch, yaw |
-| 6803-2RS (17×26×5) | 4 | Roll, wrist-pitch and wrist-yaw idlers, shoulder yaw |
-| 6805-2RS (25×37×7) | 1 | Wrist roll |
+| 6803-2RS (17×26×5) | 5 | Roll, wrist-pitch and wrist-yaw idlers, shoulder yaw, wrist roll |
 | M3 heat-set inserts (hole Ø4.0) | 41 | incl. 2 in the shoulder-yaw horn plate key and 2 in the upper-arm pocket floor |
 | M3×10 socket head | 12 | Cartridge flanges (roll 4, wrist roll 2, wrist pitch 2, wrist yaw 2), shoulder-roll servo ears at the spline end (2, into the holder's inserts) |
 | M3×8 socket head + M3 nut | 2 | Shoulder-roll servo ears at the far end, into the nut traps in the pitch link |
@@ -295,14 +297,12 @@ It needs supports in either orientation.
 | M2×12 self-tapping | 2 | Wrist pitch and wrist yaw flanges, the screw next to the long end of the servo |
 | M2×8 self-tapping | 2 | Micro servo ears → wrist yaw holder (the screws in the servo's bag are fine if they are no longer than 8 mm) |
 | M2×5 self-tapping | 6 | Micro servo ears → shoulder yaw, wrist pitch and wrist roll holders, 2 per servo (the blocks are thinner there) |
-| M2×5 self-tapping | 4 | Wrist roll cap ring → horn plate |
 | M2×8 socket or pan head | 2 | Shoulder yaw horn plate (part A) → horn hub (part B), from the key end face |
 | M2 heat-set inserts (M2×3, hole Ø3.2) | 2 | Shoulder yaw horn hub, pressed into the grooved face |
 | M3×10 countersunk | 4 | Elbow retaining ring |
 | M3×8 socket head | 6 | Roll ear → horn plate (4), shoulder-pitch hub (2) |
 | M3×8 countersunk | 3 | Shoulder-roll idler pin flange |
-| M3×6 socket head | 8 | Wrist ears → horn plates |
-| M3×8 socket head | 4 | Wrist-roll base → cap ring → horn plate |
+| M3×6 socket head | 12 | Wrist ears → horn plates (8), wrist-roll base → plate (4) |
 | M3×30 socket head | 2 | Shoulder-yaw cartridge → upper arm, from the top, through the cartridge lugs |
 | M3×16 socket head | 2 | Roll link → shoulder-yaw horn plate, from the yoke floor, down the deep counterbores |
 | M2×6 self-tapping | ~24 | Horn arms into the horn pockets (4 per horn) |
@@ -349,9 +349,9 @@ The arm hangs from the roll link through the horn plate and the 6803. The servo 
 
 **Wrist roll, loaded from the front with a bearing cap**
 1. Put the cartridge in the forearm end. Feed the servo's plug into the hole at the shaft end of the pocket and out through the side of the forearm, then push the servo in, bottom first, with its ears in the slots at each end. Screw both ears to the blocks under them from the front (M2×5).
-2. Press the 6805 into the cap from the top (the face against the holder), down onto the lip. Trim the horn arms to 11 mm from the centre and fix the horn in the horn plate's pocket. Push the horn plate into the bearing from the top until its flange sits on the inner ring. Turn the cap over and screw the cap ring onto the plate's wrist face with 4 × M2×5 self-tappers, so the inner ring is clamped between them. Then offer the cap up so the horn goes onto the spline, and fit the centre screw through the middle of the cap ring.
+2. Press the 4 M3 inserts into the end of the horn plate's journal. Press the 6803 into the cap from the top (the face against the holder), down onto the lip. Trim the horn arms to 11 mm from the centre and fix the horn in the horn plate's pocket (glue, plus M2×6 in holes within 8 mm of the centre). Push the journal down through the bearing from the top, so the plate's head sits on the inner ring, then offer the cap up so the horn goes onto the spline, and fit the centre screw through the journal.
 3. Screw cap + flange down. The screw next to the long end of the servo goes straight into the forearm (no insert): use an M3×12.
-4. From inside the wrist-roll cup, fit 4× M3×8 through the base and the cap ring into the plate.
+4. Offer the wrist roll link up so its boss sits on the bearing's inner ring, and from inside the wrist-roll cup fit 4× M3×6 through the base into the journal's inserts.
 
 **Elbow, horn hub**
 1. Put the cartridge in the lobe. Feed the servo's plug into the hole at the spline end of the pocket (the end away from the shoulder) and out through the side of the lobe, then put in the servo, bottom first, with its lead in the slot down the end wall, pulling the slack out through the hole as it goes, then the countersunk retaining ring.
@@ -564,10 +564,10 @@ python elbow_horn_hub.py ../../STL/arms out_elbow_hub
 
 `GROOVE`, `FLOOR`, `ARM_R`, `SCREW_R`, `INSERT` and the counterbore (`GRIP`) are at the top. Copy the STLs from `out_elbow_hub/` over `STL/arms/` and delete `*_elbow_horn_clamp.stl`. In `arm_assembly.scad` the hub replaces the clamp, 3.84 mm further along its own −z (already done).
 
-Then `wrist_roll_cap.py` (on the current `STL/arms`, once only, after `wrist_roll_lip.py`): the wrist roll horn plate's journal made Ø25.15, its tabs joined into a full flange, its wrist face cut back with 4 M2 pilots; a new cap ring; the wrist roll link's raised face cut back, with M2 head recesses and shallower M3 counterbores. It adds the cap ring to `arm_assembly.scad`.
+Then `wrist_roll_6803.py` (on the current `STL/arms`, once only, after `wrist_roll_lip.py`): the wrist roll rebuilt round a 6803. It makes a Ø26.1 seat and Ø21.2 lip in the cap; a horn plate with a head over the bearing, a Ø17.1 journal and 4 M3 inserts in the journal end (turned over to print on its servo face); and the wrist roll link cut back to a boss on the inner ring, with its M3 holes moved in to match. It rewrites the horn plate's line in `arm_assembly.scad`.
 
 ```
-python wrist_roll_cap.py ../../STL/arms out_wrist_cap
+python wrist_roll_6803.py ../../STL/arms out_wrist_6803
 ```
 
-`JOURNAL_D`, `FLANGE_R`, `CAP_D` / `CAP_T` and `CB_RAISE` are at the top. Copy the results from `out_wrist_cap/` (including `arm_assembly.scad`) over `STL/arms/`.
+`SEAT_D`, `LIP_D`, `JOURNAL_D`, `LAND_R`, `SCREW_R` and `INSERT_DEPTH` are at the top. Copy the results from `out_wrist_6803/` (including `arm_assembly.scad`) over `STL/arms/`.
