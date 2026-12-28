@@ -194,3 +194,8 @@ other people's measurements, so check both against your boards first. Nothing ha
 
 ![Section](../../Assets/torso_esc_bay_section.png)
 ![ESC tray](../../Assets/torso_esc_tray.png)
+
+## Battery backpack
+
+Optional clip-on battery pack: see [`../backpack/README.md`](../backpack/README.md). `back_panel` has a new 16 mm hole for the power cable
+(centre line, z 138) and two zip-tie slots above it. If yours is already printed, drill it instead.

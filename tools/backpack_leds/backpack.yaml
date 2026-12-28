@@ -1,0 +1,140 @@
+# OpenG1 backpack: charge bars and low-battery warning. ESPHome, for an ESP32-S3 (any ESP32 with Bluetooth works).
+#
+# It reads the JK BMS over Bluetooth, NOT over a wire. The JK switches the negative side, so a wired UART would join
+# the battery side (B-) to the robot side (P-) and bypass the protection. Power the ESP32 from the P- side only.
+#
+#   pip install esphome
+#   esphome run backpack.yaml         (first time over USB)
+#
+# Needs a JK BMS with hardware version 11 or newer. The phone app and this board can't be connected at the same time.
+
+substitutions:
+  bms_mac: "C8:47:80:00:00:00"        # your BMS's Bluetooth address, from the JK app or the scanner in the README
+  led_pin: GPIO4                      # DIN of the first stick; its DOUT goes to the second stick
+  warn_cell: "3.50"                   # V, lowest cell under load: flash amber, sit the robot down
+  crit_cell: "3.35"                   # V, lowest cell under load: flash red. The BMS itself cuts out at 3.0-3.1
+
+esphome:
+  name: openg1-backpack
+
+esp32:
+  board: esp32-s3-devkitc-1
+  framework:
+    type: esp-idf
+
+external_components:
+  - source: github://syssi/esphome-jk-bms@main
+
+logger:                               # the "battery" lines go to USB, for the Jetson to read
+  level: INFO
+  hardware_uart: USB_SERIAL_JTAG
+
+esp32_ble_tracker:
+  scan_parameters:
+    active: false
+
+ble_client:
+  - mac_address: ${bms_mac}
+    id: client0
+
+jk_bms_ble:
+  - ble_client_id: client0
+    protocol_version: JK02_32S
+    throttle: 1s
+    id: bms0
+
+globals:
+  - id: last_ms
+    type: uint32_t
+    initial_value: "0"
+  - id: low_s                         # seconds in a row with the lowest cell under warn / crit
+    type: int
+    initial_value: "0"
+  - id: crit_s
+    type: int
+    initial_value: "0"
+  - id: state                         # 0 no data, 1 ok, 2 low, 3 critical. Low and critical latch until power-off
+    type: int
+    initial_value: "0"
+
+binary_sensor:
+  - platform: jk_bms_ble
+    jk_bms_ble_id: bms0
+    online_status:
+      id: online
+      internal: true
+
+sensor:
+  - platform: jk_bms_ble
+    jk_bms_ble_id: bms0
+    state_of_charge:
+      id: soc
+      internal: true
+    total_voltage:
+      id: volts
+      internal: true
+    current:
+      id: amps
+      internal: true
+    min_cell_voltage:
+      id: cell_min
+      internal: true
+      on_raw_value:
+        - lambda: |-
+            if (!std::isnan(x)) id(last_ms) = millis();
+    max_cell_voltage:
+      id: cell_max
+      internal: true
+
+interval:
+  - interval: 1s
+    then:
+      - lambda: |-
+          const bool fresh = id(last_ms) != 0 && millis() - id(last_ms) < 10000;
+          if (!fresh) {
+            if (id(state) == 1) id(state) = 0;
+          } else {
+            const float c = id(cell_min).state;
+            id(low_s) = c < ${warn_cell} ? id(low_s) + 1 : 0;
+            id(crit_s) = c < ${crit_cell} ? id(crit_s) + 1 : 0;
+            if (id(state) == 0) id(state) = 1;
+            if (id(low_s) >= 5 && id(state) < 2) id(state) = 2;      // 5 s, so a step or a jump doesn't set it off
+            if (id(crit_s) >= 3) id(state) = 3;
+          }
+          static const char *const NAMES[] = {"NO_DATA", "OK", "LOW", "CRITICAL"};
+          ESP_LOGI("battery", "state=%s soc=%.0f volts=%.2f amps=%.1f cell_min=%.3f cell_max=%.3f", NAMES[id(state)],
+                   id(soc).state, id(volts).state, id(amps).state, id(cell_min).state, id(cell_max).state);
+
+light:
+  - platform: esp32_rmt_led_strip
+    id: bars
+    internal: true
+    chipset: WS2812
+    rgb_order: GRB
+    pin: ${led_pin}
+    num_leds: 16                      # two sticks of 8, chained; LED 0 of each stick is the bottom of the bar
+    restore_mode: ALWAYS_ON
+    default_transition_length: 0s
+    gamma_correct: 1.0
+    effects:
+      - addressable_lambda:
+          name: charge
+          update_interval: 100ms
+          lambda: |-
+            const bool blink = (millis() / 300) % 2;
+            const float s = std::isnan(id(soc).state) ? 0.0f : id(soc).state;
+            const int lit = std::max(1, std::min(8, (int) ceilf(s / 12.5f)));
+            for (int i = 0; i < 8; i++) {
+              Color c = Color::BLACK;
+              if (id(state) == 0) c = (int) ((millis() / 150) % 8) == i ? Color(0, 0, 90) : Color::BLACK;   // blue dot: no BMS yet
+              else if (id(state) == 3) c = blink ? Color(200, 0, 0) : Color::BLACK;                          // whole bar flashes red
+              else if (id(state) == 2) c = blink && i < lit ? Color(160, 60, 0) : Color::BLACK;              // flashes amber
+              else if (i < lit) c = s > 50 ? Color(0, 90, 0) : s > 25 ? Color(110, 55, 0) : Color(120, 0, 0);
+              it[i] = c;
+              it[i + 8] = c;
+            }
+    on_turn_on:
+      - light.turn_on:
+          id: bars
+          brightness: 100%
+          effect: charge

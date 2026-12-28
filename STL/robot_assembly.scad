@@ -22,6 +22,7 @@ show_right = true;
 show_legs = true;
 show_torso = false;
 show_head = false;
+show_backpack = false; // battery pack on the back (backpack/)
 smart_head = false; // head with the smart panels (head/smart_head/): displays, sensors, pop-up lights
 knee_variant = "ankle"; // [ankle, integrated]
 pelvis_variant = "waist"; // [waist, integrated]
@@ -249,6 +250,11 @@ module right_hip_pitch(){ multmatrix([[1.000000,0.000000,0.000000,0.000000],[0.0
 }}
 module torso_link(){
   if (show_torso) color([0.75,0.78,0.82]) for (f=["back_panel","bottom_plate","compute_tray","driver_tray","esc_tray","front_panel","hatch_L","hatch_R","shoulder_block_L","shoulder_block_R","top_panel"]) import(str("torso_frame/",f,".stl"), convexity=10);
+  if (show_backpack) {
+    color([0.36,0.39,0.44]) for (f=["pack_rail_L","pack_rail_R","pack_handle"]) import(str("backpack/",f,".stl"), convexity=10);
+    color([0.65,0.69,0.73]) for (f=["pack_body","pack_cover"]) import(str("backpack/",f,".stl"), convexity=10);
+    color([0.95,0.55,0.18]) for (f=["pack_clip_L","pack_clip_R"]) import(str("backpack/",f,".stl"), convexity=10);
+  }
   if (show_left) left_shoulder_pitch_link();
   if (show_right) right_shoulder_pitch_link();
   if (show_head) translate([3.9635,0,-44]) color([0.3,0.3,0.32]) { import("head/frame_mm.stl", convexity=10); for (i=[0:4]) import(str(smart_head ? "head/smart_head/panel_" : "head/panel_",i,"_mm.stl"), convexity=10); import("head/brow_left_mm.stl"); import("head/brow_right_mm.stl"); }
