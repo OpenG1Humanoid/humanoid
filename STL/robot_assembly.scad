@@ -202,11 +202,21 @@ waist_yaw = 0; // [-150:1:150]
 waist_roll = 0; // [-30:1:30]
 waist_pitch = 0; // [-30:1:30]
 /* [Hidden] */
+// ankle: 6803-2RS bearings and the printed half axles
+module brg6803() color([0.35,0.36,0.4]) difference(){ cylinder(r=13,h=5,$fn=64); translate([0,0,-1]) cylinder(r=8.5,h=7,$fn=64); }
+module half_axle(f,b=2.20) { color([0.95,0.75,0.2]) rotate([180,0,0]) import(f, convexity=6); translate([0,0,b]) brg6803(); }
+module ankle_axles() {
+  translate([0,7.6,0]) rotate([-90,0,0]) half_axle("legs/ankle_axle_pitch_head.stl");
+  translate([0,-7.6,0]) rotate([90,0,0]) half_axle("legs/ankle_axle_pitch_nut.stl");
+  translate([-20.8,0,-17.558]) rotate([0,-90,0]) half_axle("legs/ankle_axle_roll_head.stl",0.2);
+  translate([20.8,0,-17.558]) rotate([0,90,0]) half_axle("legs/ankle_axle_roll_nut.stl",0.2);
+}
 module left_ankle_roll(){ multmatrix([[1.000000,0.000000,0.000000,0.000000],[0.000000,1.000000,0.000000,0.000000],[0.000000,0.000000,1.000000,-17.558000],[0.000000,0.000000,0.000000,1.000000]]) rotate(a=l_ankle_roll, v=[1,0,0]) {
   color([0.82,0.83,0.86]) import("legs/left_ankle_roll_link_ears.stl", convexity=10);
 }}
 module left_ankle_pitch(){ multmatrix([[1.000000,0.000000,0.000000,0.000000],[0.000000,1.000000,0.000000,-0.094445],[0.000000,0.000000,1.000000,-300.010000],[0.000000,0.000000,0.000000,1.000000]]) rotate(a=l_ankle_pitch, v=[0,1,0]) {
-  color([0.82,0.83,0.86]) scale(1000) import("legs/feet/left_ankle_pitch_link.STL", convexity=10);
+  color([0.82,0.83,0.86]) import("legs/left_ankle_cross_6803.stl", convexity=10);
+  ankle_axles();
   left_ankle_roll();
 }}
 module left_knee(){ multmatrix([[0.984744,0.000000,0.174010,-78.273000],[0.000000,1.000000,0.000000,2.148900],[-0.174010,0.000000,0.984744,-177.340000],[0.000000,0.000000,0.000000,1.000000]]) rotate(a=l_knee, v=[0,1,0]) {
@@ -229,7 +239,8 @@ module right_ankle_roll(){ multmatrix([[1.000000,0.000000,0.000000,0.000000],[0.
   color([0.82,0.83,0.86]) import("legs/right_ankle_roll_link_ears.stl", convexity=10);
 }}
 module right_ankle_pitch(){ multmatrix([[1.000000,0.000000,0.000000,0.000000],[0.000000,1.000000,0.000000,0.094445],[0.000000,0.000000,1.000000,-300.010000],[0.000000,0.000000,0.000000,1.000000]]) rotate(a=r_ankle_pitch, v=[0,1,0]) {
-  color([0.82,0.83,0.86]) scale(1000) import("legs/feet/right_ankle_pitch_link.STL", convexity=10);
+  color([0.82,0.83,0.86]) import("legs/right_ankle_cross_6803.stl", convexity=10);
+  ankle_axles();
   right_ankle_roll();
 }}
 module right_knee(){ multmatrix([[0.984744,0.000000,0.174010,-78.273000],[0.000000,1.000000,0.000000,-2.148900],[-0.174010,0.000000,0.984744,-177.340000],[0.000000,0.000000,0.000000,1.000000]]) rotate(a=r_knee, v=[0,1,0]) {
