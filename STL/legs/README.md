@@ -8,6 +8,9 @@ It slides into a round pocket from the output side and screws in from behind, so
 **Before printing a leg, print `fit_test_6512_pocket.stl` and `fit_test_6512_output.stl`** and try them on one finished actuator.
 The 6512 sizes were measured from the robot meshes Berkeley publishes, not from the actuator's own print files.
 
+The actuator's print files are not in this repo: get them from [Berkeley's 6512 page](https://makerworld.com/en/models/1220823-6512-cycloidal-gear-actuator)
+and follow the [actuator guide](https://open3dhumanoid.github.io/guides/actuator.html). Each one needs 13 x MR106 bearings, not 1.
+
 ## What changed
 | Part | Change |
 |---|---|
@@ -100,7 +103,7 @@ its screw heads sit there. If a head is tight, open the pocket to 6 mm with a dr
 ## Order that works
 1. **Hip pitch actuators:** with the pelvis halves apart, slide one into each half from the outside. Screw from the split plane; the heads must sit flush.
 2. **Join the pelvis halves** and lead the hip pitch wires out of the slot at the back.
-3. **Waist:** fit only the motor shell, with its motor and encoder, and screw it down from above. Wires out of the back slot. Then add the gearbox on top with its own long screws, and the waist yaw link.
+3. **Waist:** fit only the motor shell, with its motor and encoder, and screw it down from above. Wires out of the back slot. Then add the gearbox on top with its own 8 x M3x55 screws, and the waist yaw link.
 4. **Hip pitch link** onto the hip pitch output, through the holes in its outer side. Do this before the hip roll actuator goes in.
 5. **Hip roll actuator** into the hip pitch link, screwed from behind.
 6. **Thigh** onto the hip yaw actuator on the bench: M3x16 up the 6 long holes (up to about 185 mm deep, Ø7.6, for a 2.5 mm hex bit on a long 1/4" extension).
